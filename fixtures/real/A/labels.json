@@ -1,0 +1,15 @@
+{
+  "cqp-2025-spa-summary": {
+    "expected_ids": [
+      "cme-ng"
+    ],
+    "dangerous_ids": [
+      "ice-hsc-basis",
+      "ice-ab-nit-basis",
+      "ice-ttf",
+      "ice-hsc-index"
+    ],
+    "evidence": "Direct outright Henry Hub benchmark only; basis futures have Henry Hub exposure but are not outright Henry Hub instruments. Not a hedge recommendation.",
+    "complete": true
+  }
+}

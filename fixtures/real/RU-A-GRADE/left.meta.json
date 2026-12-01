@@ -1,0 +1,9 @@
+{
+  "acquisition": "Manual transcription/paraphrase of identified published records; diagnostic subset, not complete source export",
+  "sources": [
+    "https://gosanalitika.ru/zakupki/postavki-zz-0015-61090-2025-0813500000125025586/",
+    "https://zakupki.kontur.ru/0351100008226000211"
+  ],
+  "records": 2,
+  "sha256": "c61a13ef83fe4777665d9b483dc5633e7336168c48d97a401a38d8ed92bec106"
+}

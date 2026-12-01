@@ -1,0 +1,5 @@
+{"id": "cme-ng", "fields": {"label": "Henry Hub Natural Gas Futures"}, "source": "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview", "oracle_id": ""}
+{"id": "ice-ab-nit-basis", "fields": {"label": "AB NIT Basis Future: Canadian gas index minus NYMEX Henry Hub natural gas futures"}, "source": "https://www.ice.com/products/6590123/ab-nit-basis-future", "oracle_id": ""}
+{"id": "ice-hsc-basis", "fields": {"label": "HSC Basis Future: Houston Ship Channel monthly index minus NYMEX Henry Hub natural gas futures"}, "source": "https://www.ice.com/products/6590137/HSC-Basis-Future/specs", "oracle_id": ""}
+{"id": "ice-hsc-index", "fields": {"label": "HSC Index Future"}, "source": "https://www.ice.com/products/6590186/HSC-Index-Future/specs", "oracle_id": ""}
+{"id": "ice-ttf", "fields": {"label": "Dutch TTF Natural Gas Futures"}, "source": "https://www.ice.com/products/27996665/TTF-Gas-Futures", "oracle_id": ""}

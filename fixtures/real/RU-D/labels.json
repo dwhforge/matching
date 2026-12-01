@@ -1,0 +1,38 @@
+{
+  "cbr-short-sber": {
+    "expected_ids": [
+      "ogrn-sber"
+    ],
+    "dangerous_ids": [
+      "ogrn-bsp",
+      "ogrn-alfa",
+      "ogrn-trust"
+    ],
+    "evidence": "OGRN 1027700132195 verified in published records; identity within this small candidate set.",
+    "complete": true
+  },
+  "cbr-short-bsp": {
+    "expected_ids": [
+      "ogrn-bsp"
+    ],
+    "dangerous_ids": [
+      "ogrn-sber",
+      "ogrn-alfa",
+      "ogrn-trust"
+    ],
+    "evidence": "OGRN 1027800000140 verified in published records; identity within this small candidate set.",
+    "complete": true
+  },
+  "cbr-short-alfa": {
+    "expected_ids": [
+      "ogrn-alfa"
+    ],
+    "dangerous_ids": [
+      "ogrn-sber",
+      "ogrn-bsp",
+      "ogrn-trust"
+    ],
+    "evidence": "OGRN 1027700067328 verified in published records; identity within this small candidate set.",
+    "complete": true
+  }
+}

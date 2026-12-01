@@ -1,0 +1,8 @@
+{
+  "acquisition": "Manual transcription/paraphrase of identified published records; diagnostic subset, not complete source export",
+  "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1383650/000138365026000005/cqp-20251231.htm"
+  ],
+  "records": 1,
+  "sha256": "6a6b47ef6f431ba56152406ffc81ddc577d058f1d349a9bf6bb79fca485f29f0"
+}

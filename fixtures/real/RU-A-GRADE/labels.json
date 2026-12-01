@@ -1,0 +1,34 @@
+{
+  "eis-0351100008226000211": {
+    "expected_ids": [
+      "spimex-A592",
+      "spimex-A925",
+      "spimex-A926"
+    ],
+    "dangerous_ids": [
+      "spimex-A100",
+      "spimex-A598",
+      "spimex-A595",
+      "spimex-A953",
+      "spimex-A956"
+    ],
+    "evidence": "Grade and K5 only. Source is historical exchange specification; no assertion of current tradability, standards equivalence, logistics or retail-price equivalence.",
+    "complete": true
+  },
+  "eis-0813500000125025586": {
+    "expected_ids": [
+      "spimex-A595",
+      "spimex-A953",
+      "spimex-A956"
+    ],
+    "dangerous_ids": [
+      "spimex-A100",
+      "spimex-A598",
+      "spimex-A592",
+      "spimex-A925",
+      "spimex-A926"
+    ],
+    "evidence": "Grade and K5 only. Source is historical exchange specification; no assertion of current tradability, standards equivalence, logistics or retail-price equivalence.",
+    "complete": true
+  }
+}

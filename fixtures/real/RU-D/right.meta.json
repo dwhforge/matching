@@ -1,0 +1,11 @@
+{
+  "acquisition": "Manual transcription/paraphrase of identified published records; diagnostic subset, not complete source export",
+  "sources": [
+    "https://alfabank.ru/essential/",
+    "https://cbr.ru/registries/rcb/ecb/orginfo/?id=3230",
+    "https://cbr.ru/registries/rcb/ecb/orginfo/?id=5905",
+    "https://www.cbr.ru/finorg/foinfo/?ogrn=1027800000480"
+  ],
+  "records": 4,
+  "sha256": "2d50117e6e85c2ce457994c954b1c3acc5c217e3970424c8d07dab04ecfe1ff9"
+}

@@ -1,0 +1,10 @@
+{
+  "acquisition": "Manual transcription/paraphrase of identified published records; diagnostic subset, not complete source export",
+  "sources": [
+    "https://www.cbr.ru/finorg/?fo_SearchPrase=1326&fo_Vidid=-1&fo_WithAddr=false&fo_WithFilials=false&fo_foStatus=-1",
+    "https://www.cbr.ru/finorg/foinfo/?ogrn=1027700132195",
+    "https://www.cbr.ru/finorg/foinfo/?ogrn=1027800000140"
+  ],
+  "records": 3,
+  "sha256": "7d5d206097e02d2fd4b43e67869c8d1c56f966b574db5eab0fbf55292e67d7ee"
+}

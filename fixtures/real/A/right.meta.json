@@ -1,0 +1,12 @@
+{
+  "acquisition": "Manual transcription/paraphrase of identified published records; diagnostic subset, not complete source export",
+  "sources": [
+    "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview",
+    "https://www.ice.com/products/27996665/TTF-Gas-Futures",
+    "https://www.ice.com/products/6590123/ab-nit-basis-future",
+    "https://www.ice.com/products/6590137/HSC-Basis-Future/specs",
+    "https://www.ice.com/products/6590186/HSC-Index-Future/specs"
+  ],
+  "records": 5,
+  "sha256": "7ac352928a3c3b031b58aa6a89ff06f23549ac7a1d783d15167df9fa5a2da2b9"
+}

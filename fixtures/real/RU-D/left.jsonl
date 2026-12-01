@@ -1,0 +1,3 @@
+{"id": "cbr-short-alfa", "fields": {"label": "АО \"АЛЬФА-БАНК\""}, "source": "https://www.cbr.ru/finorg/?fo_SearchPrase=1326&fo_Vidid=-1&fo_WithAddr=false&fo_WithFilials=false&fo_foStatus=-1", "oracle_id": ""}
+{"id": "cbr-short-bsp", "fields": {"label": "ПАО \"Банк \"Санкт-Петербург\""}, "source": "https://www.cbr.ru/finorg/foinfo/?ogrn=1027800000140", "oracle_id": ""}
+{"id": "cbr-short-sber", "fields": {"label": "ПАО Сбербанк"}, "source": "https://www.cbr.ru/finorg/foinfo/?ogrn=1027700132195", "oracle_id": ""}

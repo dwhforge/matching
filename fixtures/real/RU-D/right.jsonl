@@ -1,0 +1,4 @@
+{"id": "ogrn-alfa", "fields": {"label": "АКЦИОНЕРНОЕ ОБЩЕСТВО «АЛЬФА-БАНК»"}, "source": "https://alfabank.ru/essential/", "oracle_id": ""}
+{"id": "ogrn-bsp", "fields": {"label": "ПУБЛИЧНОЕ АКЦИОНЕРНОЕ ОБЩЕСТВО \"БАНК \"САНКТ-ПЕТЕРБУРГ\""}, "source": "https://cbr.ru/registries/rcb/ecb/orginfo/?id=5905", "oracle_id": ""}
+{"id": "ogrn-sber", "fields": {"label": "Публичное акционерное общество «Сбербанк России»"}, "source": "https://cbr.ru/registries/rcb/ecb/orginfo/?id=3230", "oracle_id": ""}
+{"id": "ogrn-trust", "fields": {"label": "Банк \"ТРАСТ\" (ПАО)"}, "source": "https://www.cbr.ru/finorg/foinfo/?ogrn=1027800000480", "oracle_id": ""}
