@@ -1,0 +1,2755 @@
+[
+  {
+    "context": {
+      "description": "ru-21",
+      "semantic": {
+        "id": "ru-21",
+        "dimensions": [
+          {
+            "id": "company",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "transgaz",
+                "aliases": [
+                  "газпром трансгаз"
+                ]
+              },
+              {
+                "id": "dobycha",
+                "aliases": [
+                  "газпром добыча"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qualifier",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "tomsk",
+                "aliases": [
+                  "томск"
+                ]
+              },
+              {
+                "id": "ukhta",
+                "aliases": [
+                  "ухта"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "right": [
+        {
+          "name": "full"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "company",
+          "left": [
+            "name"
+          ],
+          "right": [
+            "full"
+          ]
+        },
+        {
+          "dimension": "qualifier",
+          "left": [
+            "qualifier"
+          ],
+          "right": [
+            "full"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "ru-21:ru-positive",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "газпром трансгаз томск"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "ru-21:ru-wrong-company",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "газпром добыча томск"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "ru-21:ru-wrong-qualifier",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "газпром трансгаз ухта"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "ru-12",
+      "semantic": {
+        "id": "ru-12",
+        "dimensions": [
+          {
+            "id": "company",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "transgaz",
+                "aliases": [
+                  "газпром трансгаз"
+                ]
+              },
+              {
+                "id": "dobycha",
+                "aliases": [
+                  "газпром добыча"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qualifier",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "tomsk",
+                "aliases": [
+                  "томск"
+                ]
+              },
+              {
+                "id": "ukhta",
+                "aliases": [
+                  "ухта"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "full"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "company",
+          "left": [
+            "full"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "qualifier",
+          "left": [
+            "full"
+          ],
+          "right": [
+            "qualifier"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "ru-12:ru-positive",
+        "left": {
+          "id": "l",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "газпром трансгаз томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "ru-12:ru-wrong-company",
+        "left": {
+          "id": "l",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "газпром трансгаз томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром добыча"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "ru-12:ru-wrong-qualifier",
+        "left": {
+          "id": "l",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "газпром трансгаз томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "ухта"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "ru-22",
+      "semantic": {
+        "id": "ru-22",
+        "dimensions": [
+          {
+            "id": "company",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "transgaz",
+                "aliases": [
+                  "газпром трансгаз"
+                ]
+              },
+              {
+                "id": "dobycha",
+                "aliases": [
+                  "газпром добыча"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qualifier",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "tomsk",
+                "aliases": [
+                  "томск"
+                ]
+              },
+              {
+                "id": "ukhta",
+                "aliases": [
+                  "ухта"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "company",
+          "left": [
+            "name"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "qualifier",
+          "left": [
+            "qualifier"
+          ],
+          "right": [
+            "qualifier"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "ru-22:ru-positive",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "ru-22:ru-wrong-company",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром добыча"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "ru-22:ru-wrong-qualifier",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "ухта"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "en-21",
+      "semantic": {
+        "id": "en-21",
+        "dimensions": [
+          {
+            "id": "company",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "bank",
+                "aliases": [
+                  "wells fargo bank"
+                ]
+              },
+              {
+                "id": "advisors",
+                "aliases": [
+                  "wells fargo advisors"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qualifier",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "na",
+                "aliases": [
+                  "n.a.",
+                  "national association"
+                ]
+              },
+              {
+                "id": "llc",
+                "aliases": [
+                  "llc",
+                  "limited liability company"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "right": [
+        {
+          "name": "full"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "company",
+          "left": [
+            "name"
+          ],
+          "right": [
+            "full"
+          ]
+        },
+        {
+          "dimension": "qualifier",
+          "left": [
+            "qualifier"
+          ],
+          "right": [
+            "full"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "en-21:en-positive",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "wells fargo bank national association"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "en-21:en-wrong-company",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "wells fargo advisors national association"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "en-21:en-wrong-qualifier",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "wells fargo bank llc"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "en-12",
+      "semantic": {
+        "id": "en-12",
+        "dimensions": [
+          {
+            "id": "company",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "bank",
+                "aliases": [
+                  "wells fargo bank"
+                ]
+              },
+              {
+                "id": "advisors",
+                "aliases": [
+                  "wells fargo advisors"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qualifier",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "na",
+                "aliases": [
+                  "n.a.",
+                  "national association"
+                ]
+              },
+              {
+                "id": "llc",
+                "aliases": [
+                  "llc",
+                  "limited liability company"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "full"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "company",
+          "left": [
+            "full"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "qualifier",
+          "left": [
+            "full"
+          ],
+          "right": [
+            "qualifier"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "en-12:en-positive",
+        "left": {
+          "id": "l",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "wells fargo bank n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "national association"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "en-12:en-wrong-company",
+        "left": {
+          "id": "l",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "wells fargo bank n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo advisors"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "national association"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "en-12:en-wrong-qualifier",
+        "left": {
+          "id": "l",
+          "fields": {
+            "full": {
+              "type": "text",
+              "value": "wells fargo bank n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "llc"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "en-22",
+      "semantic": {
+        "id": "en-22",
+        "dimensions": [
+          {
+            "id": "company",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "bank",
+                "aliases": [
+                  "wells fargo bank"
+                ]
+              },
+              {
+                "id": "advisors",
+                "aliases": [
+                  "wells fargo advisors"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qualifier",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "na",
+                "aliases": [
+                  "n.a.",
+                  "national association"
+                ]
+              },
+              {
+                "id": "llc",
+                "aliases": [
+                  "llc",
+                  "limited liability company"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "qualifier"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "company",
+          "left": [
+            "name"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "qualifier",
+          "left": [
+            "qualifier"
+          ],
+          "right": [
+            "qualifier"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "en-22:en-positive",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "national association"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "en-22:en-wrong-company",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo advisors"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "national association"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "en-22:en-wrong-qualifier",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "qualifier": {
+              "type": "text",
+              "value": "llc"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "ru-32",
+      "semantic": {
+        "id": "ru-32",
+        "dimensions": [
+          {
+            "id": "group",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "gazprom",
+                "aliases": [
+                  "газпром"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "activity",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "transport",
+                "aliases": [
+                  "трансгаз"
+                ]
+              },
+              {
+                "id": "extraction",
+                "aliases": [
+                  "добыча"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "region",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "tomsk",
+                "aliases": [
+                  "томск"
+                ]
+              },
+              {
+                "id": "ukhta",
+                "aliases": [
+                  "ухта"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "activity"
+        },
+        {
+          "name": "region"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "region"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "group",
+          "left": [
+            "group"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "activity",
+          "left": [
+            "activity"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "region",
+          "left": [
+            "region"
+          ],
+          "right": [
+            "region"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "ru-32:0",
+        "left": {
+          "id": "l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "газпром"
+            },
+            "activity": {
+              "type": "text",
+              "value": "трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r0",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "ru-32:1",
+        "left": {
+          "id": "l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "газпром"
+            },
+            "activity": {
+              "type": "text",
+              "value": "трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром добыча"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "ru-32:2",
+        "left": {
+          "id": "l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "газпром"
+            },
+            "activity": {
+              "type": "text",
+              "value": "трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "ухта"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "en-32",
+      "semantic": {
+        "id": "en-32",
+        "dimensions": [
+          {
+            "id": "group",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "wells",
+                "aliases": [
+                  "wells fargo"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "activity",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "bank",
+                "aliases": [
+                  "bank"
+                ]
+              },
+              {
+                "id": "advisors",
+                "aliases": [
+                  "advisors"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "form",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "national",
+                "aliases": [
+                  "n.a.",
+                  "national association"
+                ]
+              },
+              {
+                "id": "llc",
+                "aliases": [
+                  "llc"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "activity"
+        },
+        {
+          "name": "form"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "form"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "group",
+          "left": [
+            "group"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "activity",
+          "left": [
+            "activity"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "form",
+          "left": [
+            "form"
+          ],
+          "right": [
+            "form"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "en-32:0",
+        "left": {
+          "id": "l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "wells fargo"
+            },
+            "activity": {
+              "type": "text",
+              "value": "bank"
+            },
+            "form": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r0",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "form": {
+              "type": "text",
+              "value": "national association"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "en-32:1",
+        "left": {
+          "id": "l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "wells fargo"
+            },
+            "activity": {
+              "type": "text",
+              "value": "bank"
+            },
+            "form": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo advisors"
+            },
+            "form": {
+              "type": "text",
+              "value": "national association"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "en-32:2",
+        "left": {
+          "id": "l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "wells fargo"
+            },
+            "activity": {
+              "type": "text",
+              "value": "bank"
+            },
+            "form": {
+              "type": "text",
+              "value": "n.a."
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "wells fargo bank"
+            },
+            "form": {
+              "type": "text",
+              "value": "llc"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "ru-11",
+      "semantic": {
+        "id": "ru-11",
+        "dimensions": [
+          {
+            "id": "entity",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "transgaz-tomsk",
+                "aliases": [
+                  "газпром трансгаз томск"
+                ]
+              },
+              {
+                "id": "transgaz-ukhta",
+                "aliases": [
+                  "газпром трансгаз ухта"
+                ]
+              },
+              {
+                "id": "dobycha-tomsk",
+                "aliases": [
+                  "газпром добыча томск"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": [
+          "ооо"
+        ]
+      },
+      "left": [
+        {
+          "name": "name"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "entity",
+          "left": [
+            "name"
+          ],
+          "right": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "ru-11:0",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "ооо газпром трансгаз томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r0",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз томск"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "ru-11:1",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "ооо газпром трансгаз томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром добыча томск"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "ru-11:2",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "ооо газпром трансгаз томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром трансгаз ухта"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "ru-11:3",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "ооо газпром трансгаз томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "газпром"
+            }
+          }
+        },
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "en-11",
+      "semantic": {
+        "id": "en-11",
+        "dimensions": [
+          {
+            "id": "entity",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "deutsche-bank",
+                "aliases": [
+                  "deutsche bank ag",
+                  "deutsche bank aktiengesellschaft"
+                ]
+              },
+              {
+                "id": "deutsche-boerse",
+                "aliases": [
+                  "deutsche börse ag",
+                  "deutsche boerse ag"
+                ]
+              },
+              {
+                "id": "deutsche-bank-llc",
+                "aliases": [
+                  "deutsche bank llc"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "name"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "entity",
+          "left": [
+            "name"
+          ],
+          "right": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "en-11:0",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche Bank AG"
+            }
+          }
+        },
+        "right": {
+          "id": "r0",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche Bank Aktiengesellschaft"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "en-11:1",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche Bank AG"
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche Börse AG"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "en-11:2",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche Bank AG"
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche Bank LLC"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "en-11:3",
+        "left": {
+          "id": "l",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche Bank AG"
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Deutsche"
+            }
+          }
+        },
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "cross-language-21",
+      "semantic": {
+        "id": "cross-language-21",
+        "dimensions": [
+          {
+            "id": "company",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "transgaz",
+                "aliases": [
+                  "газпром трансгаз",
+                  "gazprom transgaz"
+                ]
+              },
+              {
+                "id": "dobycha",
+                "aliases": [
+                  "газпром добыча",
+                  "gazprom dobycha"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "region",
+            "required": true,
+            "policy": "equal",
+            "concepts": [
+              {
+                "id": "tomsk",
+                "aliases": [
+                  "томск"
+                ]
+              },
+              {
+                "id": "ukhta",
+                "aliases": [
+                  "ухта"
+                ]
+              }
+            ]
+          }
+        ],
+        "stop_words": []
+      },
+      "left": [
+        {
+          "name": "company"
+        },
+        {
+          "name": "region"
+        }
+      ],
+      "right": [
+        {
+          "name": "name"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "company",
+          "left": [
+            "company"
+          ],
+          "right": [
+            "name"
+          ]
+        },
+        {
+          "dimension": "region",
+          "left": [
+            "region"
+          ],
+          "right": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "cross-language-21:0",
+        "left": {
+          "id": "l",
+          "fields": {
+            "company": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r0",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Gazprom Transgaz Tomsk"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "cross-language-21:1",
+        "left": {
+          "id": "l",
+          "fields": {
+            "company": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r1",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Gazprom Dobycha Tomsk"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "cross-language-21:2",
+        "left": {
+          "id": "l",
+          "fields": {
+            "company": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r2",
+          "fields": {
+            "name": {
+              "type": "text",
+              "value": "Gazprom Transgaz Ukhta"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "cross-language-21:3",
+        "left": {
+          "id": "l",
+          "fields": {
+            "company": {
+              "type": "text",
+              "value": "газпром трансгаз"
+            },
+            "region": {
+              "type": "text",
+              "value": "томск"
+            }
+          }
+        },
+        "right": {
+          "id": "r3",
+          "fields": {
+            "name": {
+              "type": "null"
+            }
+          }
+        },
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "Exact contract identity by identifier and delivery date and quantity",
+      "semantic": {
+        "id": "typed-contract",
+        "dimensions": [
+          {
+            "id": "code",
+            "kind": "exact",
+            "policy": "equal",
+            "required": true
+          },
+          {
+            "id": "date",
+            "kind": "exact",
+            "policy": "equal",
+            "required": true
+          },
+          {
+            "id": "quantity",
+            "kind": "exact",
+            "policy": "equal",
+            "required": true
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "code"
+        },
+        {
+          "name": "date"
+        },
+        {
+          "name": "quantity"
+        }
+      ],
+      "right": [
+        {
+          "name": "id"
+        },
+        {
+          "name": "delivery"
+        },
+        {
+          "name": "volume"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "code",
+          "left": [
+            "code"
+          ],
+          "right": [
+            "id"
+          ]
+        },
+        {
+          "dimension": "date",
+          "left": [
+            "date"
+          ],
+          "right": [
+            "delivery"
+          ]
+        },
+        {
+          "dimension": "quantity",
+          "left": [
+            "quantity"
+          ],
+          "right": [
+            "volume"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "typed-equal",
+        "left": {
+          "id": "typed-equall",
+          "fields": {
+            "code": {
+              "type": "text",
+              "value": "001"
+            },
+            "date": {
+              "type": "date",
+              "value": "2029-12-01"
+            },
+            "quantity": {
+              "type": "integer",
+              "value": 42
+            }
+          }
+        },
+        "right": {
+          "id": "typed-equalr",
+          "fields": {
+            "id": {
+              "type": "text",
+              "value": "001"
+            },
+            "delivery": {
+              "type": "date",
+              "value": "2029-12-01"
+            },
+            "volume": {
+              "type": "decimal",
+              "value": "42.000"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "typed-leading-zero",
+        "left": {
+          "id": "typed-leading-zerol",
+          "fields": {
+            "code": {
+              "type": "text",
+              "value": "001"
+            },
+            "date": {
+              "type": "date",
+              "value": "2029-12-01"
+            },
+            "quantity": {
+              "type": "integer",
+              "value": 42
+            }
+          }
+        },
+        "right": {
+          "id": "typed-leading-zeror",
+          "fields": {
+            "id": {
+              "type": "text",
+              "value": "1"
+            },
+            "delivery": {
+              "type": "date",
+              "value": "2029-12-01"
+            },
+            "volume": {
+              "type": "decimal",
+              "value": "42"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "typed-period",
+        "left": {
+          "id": "typed-periodl",
+          "fields": {
+            "code": {
+              "type": "text",
+              "value": "001"
+            },
+            "date": {
+              "type": "date",
+              "value": "2029-12-01"
+            },
+            "quantity": {
+              "type": "integer",
+              "value": 42
+            }
+          }
+        },
+        "right": {
+          "id": "typed-periodr",
+          "fields": {
+            "id": {
+              "type": "text",
+              "value": "001"
+            },
+            "delivery": {
+              "type": "date",
+              "value": "2028-12-01"
+            },
+            "volume": {
+              "type": "decimal",
+              "value": "42"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "typed-quantity",
+        "left": {
+          "id": "typed-quantityl",
+          "fields": {
+            "code": {
+              "type": "text",
+              "value": "001"
+            },
+            "date": {
+              "type": "date",
+              "value": "2029-12-01"
+            },
+            "quantity": {
+              "type": "integer",
+              "value": 42
+            }
+          }
+        },
+        "right": {
+          "id": "typed-quantityr",
+          "fields": {
+            "id": {
+              "type": "text",
+              "value": "001"
+            },
+            "delivery": {
+              "type": "date",
+              "value": "2029-12-01"
+            },
+            "volume": {
+              "type": "decimal",
+              "value": "42.01"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "ru-catalog-legal",
+      "semantic": {
+        "id": "ru-catalog-legal",
+        "dimensions": [
+          {
+            "id": "group",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "gazprom",
+                "aliases": [
+                  "Газпром"
+                ]
+              },
+              {
+                "id": "other",
+                "aliases": [
+                  "Роснефть"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "entity",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "transgaz",
+                "aliases": [
+                  "трансгаз"
+                ]
+              },
+              {
+                "id": "production",
+                "aliases": [
+                  "добыча"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "right": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "group",
+          "left": [
+            "group"
+          ],
+          "right": [
+            "group"
+          ]
+        },
+        {
+          "dimension": "entity",
+          "left": [
+            "entity"
+          ],
+          "right": [
+            "entity"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "ru-legal-0",
+        "left": {
+          "id": "ru-legal-0-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Газпром"
+            },
+            "entity": {
+              "type": "text",
+              "value": "трансгаз"
+            }
+          }
+        },
+        "right": {
+          "id": "ru-legal-0-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Газпром"
+            },
+            "entity": {
+              "type": "text",
+              "value": "добыча"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "ru-legal-1",
+        "left": {
+          "id": "ru-legal-1-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Газпром"
+            },
+            "entity": {
+              "type": "text",
+              "value": "трансгаз"
+            }
+          }
+        },
+        "right": {
+          "id": "ru-legal-1-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Роснефть"
+            },
+            "entity": {
+              "type": "text",
+              "value": "добыча"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "ru-catalog-group",
+      "semantic": {
+        "id": "ru-catalog-group",
+        "dimensions": [
+          {
+            "id": "group",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "gazprom",
+                "aliases": [
+                  "Газпром"
+                ]
+              },
+              {
+                "id": "other",
+                "aliases": [
+                  "Роснефть"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "entity",
+            "policy": "ignore",
+            "required": true,
+            "concepts": [
+              {
+                "id": "transgaz",
+                "aliases": [
+                  "трансгаз"
+                ]
+              },
+              {
+                "id": "production",
+                "aliases": [
+                  "добыча"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "right": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "group",
+          "left": [
+            "group"
+          ],
+          "right": [
+            "group"
+          ]
+        },
+        {
+          "dimension": "entity",
+          "left": [
+            "entity"
+          ],
+          "right": [
+            "entity"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "ru-group-0",
+        "left": {
+          "id": "ru-group-0-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Газпром"
+            },
+            "entity": {
+              "type": "text",
+              "value": "трансгаз"
+            }
+          }
+        },
+        "right": {
+          "id": "ru-group-0-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Газпром"
+            },
+            "entity": {
+              "type": "text",
+              "value": "добыча"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "ru-group-1",
+        "left": {
+          "id": "ru-group-1-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Газпром"
+            },
+            "entity": {
+              "type": "text",
+              "value": "трансгаз"
+            }
+          }
+        },
+        "right": {
+          "id": "ru-group-1-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Роснефть"
+            },
+            "entity": {
+              "type": "text",
+              "value": "добыча"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "en-catalog-legal",
+      "semantic": {
+        "id": "en-catalog-legal",
+        "dimensions": [
+          {
+            "id": "group",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "alphabet",
+                "aliases": [
+                  "Alphabet"
+                ]
+              },
+              {
+                "id": "other",
+                "aliases": [
+                  "Microsoft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "entity",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "parent",
+                "aliases": [
+                  "Alphabet Inc."
+                ]
+              },
+              {
+                "id": "subsidiary",
+                "aliases": [
+                  "Google LLC"
+                ]
+              },
+              {
+                "id": "other",
+                "aliases": [
+                  "Microsoft Corporation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "right": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "group",
+          "left": [
+            "group"
+          ],
+          "right": [
+            "group"
+          ]
+        },
+        {
+          "dimension": "entity",
+          "left": [
+            "entity"
+          ],
+          "right": [
+            "entity"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "en-legal-0",
+        "left": {
+          "id": "en-legal-0-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Alphabet"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Alphabet Inc."
+            }
+          }
+        },
+        "right": {
+          "id": "en-legal-0-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Alphabet"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Google LLC"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "en-legal-1",
+        "left": {
+          "id": "en-legal-1-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Alphabet"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Google LLC"
+            }
+          }
+        },
+        "right": {
+          "id": "en-legal-1-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Microsoft"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Microsoft Corporation"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "en-catalog-group",
+      "semantic": {
+        "id": "en-catalog-group",
+        "dimensions": [
+          {
+            "id": "group",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "alphabet",
+                "aliases": [
+                  "Alphabet"
+                ]
+              },
+              {
+                "id": "other",
+                "aliases": [
+                  "Microsoft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "entity",
+            "policy": "ignore",
+            "required": true,
+            "concepts": [
+              {
+                "id": "parent",
+                "aliases": [
+                  "Alphabet Inc."
+                ]
+              },
+              {
+                "id": "subsidiary",
+                "aliases": [
+                  "Google LLC"
+                ]
+              },
+              {
+                "id": "other",
+                "aliases": [
+                  "Microsoft Corporation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "right": [
+        {
+          "name": "group"
+        },
+        {
+          "name": "entity"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "group",
+          "left": [
+            "group"
+          ],
+          "right": [
+            "group"
+          ]
+        },
+        {
+          "dimension": "entity",
+          "left": [
+            "entity"
+          ],
+          "right": [
+            "entity"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "en-group-0",
+        "left": {
+          "id": "en-group-0-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Alphabet"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Alphabet Inc."
+            }
+          }
+        },
+        "right": {
+          "id": "en-group-0-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Alphabet"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Google LLC"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "en-group-1",
+        "left": {
+          "id": "en-group-1-l",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Alphabet"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Google LLC"
+            }
+          }
+        },
+        "right": {
+          "id": "en-group-1-r",
+          "fields": {
+            "group": {
+              "type": "text",
+              "value": "Microsoft"
+            },
+            "entity": {
+              "type": "text",
+              "value": "Microsoft Corporation"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  }
+]

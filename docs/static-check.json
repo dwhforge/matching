@@ -1,0 +1,52 @@
+{
+  "kind": "static_reference_only",
+  "json_files": 42,
+  "cargo_manifests": 3,
+  "manifest_leakage_checks": {
+    "ranking-workflow.json": {
+      "feedback": 12,
+      "holdout": 10,
+      "stages": 1
+    },
+    "bilingual-llm-only.json": {
+      "feedback": 16,
+      "holdout": 16,
+      "stages": 2
+    },
+    "regression-workflow.json": {
+      "feedback": 6,
+      "holdout": 8,
+      "stages": 2
+    },
+    "bilingual-projection.json": {
+      "feedback": 16,
+      "holdout": 16,
+      "stages": 2
+    },
+    "automatic-split.json": {
+      "feedback": 16,
+      "holdout": 16,
+      "stages": 2
+    },
+    "bilingual-llm.json": {
+      "feedback": 16,
+      "holdout": 16,
+      "stages": 2
+    },
+    "bilingual-baseline.json": {
+      "feedback": 16,
+      "holdout": 16,
+      "stages": 2
+    }
+  },
+  "explicit_context_reference": {
+    "fixtures/context-suite.json": {
+      "correct": 19,
+      "total": 19
+    },
+    "fixtures/v03/structured-suite.json": {
+      "correct": 48,
+      "total": 48
+    }
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "group": "h1l",
+    "left": {
+      "id": "h1l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в пр-во э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h1r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Capital expenditure for electricity generation and sales"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h2l",
+    "left": {
+      "id": "h2l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в пр-во э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h2r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation OPEX"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h3l",
+    "left": {
+      "id": "h3l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в пр-во э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h3r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Heat generation CAPEX"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h4l",
+    "left": {
+      "id": "h4l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа э/э Dec-29"
+        }
+      }
+    },
+    "right": {
+      "id": "h4r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity sales декабрь 2028"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h5l",
+    "left": {
+      "id": "h5l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка э/э план"
+        }
+      }
+    },
+    "right": {
+      "id": "h5r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity purchase planned"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h6l",
+    "left": {
+      "id": "h6l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX продажа э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h6r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX generation electricity"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h7l",
+    "left": {
+      "id": "h7l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство газа"
+        }
+      }
+    },
+    "right": {
+      "id": "h7r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа газа"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h8l",
+    "left": {
+      "id": "h8l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX ремонт э/э неизвестное"
+        }
+      }
+    },
+    "right": {
+      "id": "h8r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX maintenance electricity"
+        }
+      }
+    },
+    "expected": "review"
+  }
+]

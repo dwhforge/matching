@@ -1,0 +1,134 @@
+[
+  {
+    "group": "h1l",
+    "left": {
+      "id": "h1l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h1r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity purchase"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h2l",
+    "left": {
+      "id": "h2l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h2r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт тепла"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h3l",
+    "left": {
+      "id": "h3l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX ремонт э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h3r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity maintenance CAPEX"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h4l",
+    "left": {
+      "id": "h4l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа микропроцессорной техники"
+        }
+      }
+    },
+    "right": {
+      "id": "h4r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство микропроцессоров"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h5l",
+    "left": {
+      "id": "h5l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство газа"
+        }
+      }
+    },
+    "right": {
+      "id": "h5r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа газа"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h6l",
+    "left": {
+      "id": "h6l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "OPEX продажа газа"
+        }
+      }
+    },
+    "right": {
+      "id": "h6r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Operating expenditure for gas sales"
+        }
+      }
+    },
+    "expected": "match"
+  }
+]

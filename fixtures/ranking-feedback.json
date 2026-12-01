@@ -1,0 +1,266 @@
+[
+  {
+    "group": "ranking-feedback:Сбыт природного газа",
+    "left": {
+      "id": "r1l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Сбыт природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "r1r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas sales"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-feedback:Сбыт природного газа",
+    "left": {
+      "id": "r2l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Сбыт природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "r2r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas purchase"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-feedback:Выпуск электроэнергии",
+    "left": {
+      "id": "r3l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выпуск электроэнергии"
+        }
+      }
+    },
+    "right": {
+      "id": "r3r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-feedback:Выпуск электроэнергии",
+    "left": {
+      "id": "r4l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выпуск электроэнергии"
+        }
+      }
+    },
+    "right": {
+      "id": "r4r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity consumption"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-feedback:Капитальные вложения в тепло",
+    "left": {
+      "id": "r5l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Капитальные вложения в тепло"
+        }
+      }
+    },
+    "right": {
+      "id": "r5r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Heat CAPEX"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-feedback:Капитальные вложения в тепло",
+    "left": {
+      "id": "r6l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Капитальные вложения в тепло"
+        }
+      }
+    },
+    "right": {
+      "id": "r6r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Heat OPEX"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-feedback:Brent декабрь 2029",
+    "left": {
+      "id": "r7l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent декабрь 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "r7r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent Dec-29"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-feedback:Brent декабрь 2029",
+    "left": {
+      "id": "r8l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent декабрь 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "r8r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent Dec-28"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-feedback:Дебиторская задолженность",
+    "left": {
+      "id": "r9l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Дебиторская задолженность"
+        }
+      }
+    },
+    "right": {
+      "id": "r9r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Accounts receivable"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-feedback:Дебиторская задолженность",
+    "left": {
+      "id": "r10l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Дебиторская задолженность"
+        }
+      }
+    },
+    "right": {
+      "id": "r10r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Accounts payable"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-feedback:Добровольное медицинское страхование",
+    "left": {
+      "id": "r11l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Добровольное медицинское страхование"
+        }
+      }
+    },
+    "right": {
+      "id": "r11r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "ДМС"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-feedback:Добровольное медицинское страхование",
+    "left": {
+      "id": "r12l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Добровольное медицинское страхование"
+        }
+      }
+    },
+    "right": {
+      "id": "r12r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "ОМС"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

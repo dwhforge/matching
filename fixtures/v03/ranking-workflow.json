@@ -1,0 +1,13 @@
+{
+  "context": "fixtures/economic.json",
+  "stages": [
+    {
+      "feedback": "fixtures/ranking-feedback.json",
+      "validation": "fixtures/ranking-validation.json",
+      "config": "fixtures/v03/projection-config.json"
+    }
+  ],
+  "holdout": "fixtures/ranking-holdout.json",
+  "strict": false,
+  "retrieval": true
+}

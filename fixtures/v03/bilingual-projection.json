@@ -1,0 +1,18 @@
+{
+  "context": "fixtures/v03/bilingual-context.json",
+  "stages": [
+    {
+      "feedback": "fixtures/v03/bilingual-feedback1.json",
+      "validation": "fixtures/v03/bilingual-validation.json",
+      "config": "fixtures/v03/projection-config.json"
+    },
+    {
+      "feedback": "fixtures/v03/bilingual-feedback2.json",
+      "validation": "fixtures/v03/bilingual-validation.json",
+      "config": "fixtures/v03/projection-config.json"
+    }
+  ],
+  "holdout": "fixtures/v03/bilingual-holdout.json",
+  "strict": false,
+  "retrieval": true
+}

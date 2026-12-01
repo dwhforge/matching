@@ -1,0 +1,18 @@
+{
+  "context": "fixtures/complex-context.json",
+  "stages": [
+    {
+      "feedback": "fixtures/complex-feedback-stage1.json",
+      "validation": "fixtures/complex-validation.json",
+      "config": "fixtures/v03/learning-config.json"
+    },
+    {
+      "feedback": "fixtures/complex-feedback-stage2.json",
+      "validation": "fixtures/complex-validation.json",
+      "config": "fixtures/v03/learning-config.json"
+    }
+  ],
+  "holdout": "fixtures/complex-holdout.json",
+  "strict": true,
+  "retrieval": false
+}

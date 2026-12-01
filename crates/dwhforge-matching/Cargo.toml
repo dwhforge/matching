@@ -1,0 +1,26 @@
+[package]
+name = "dwhforge-matching"
+version = "0.10.0-alpha.2"
+edition = "2021"
+[features]
+default = []
+static-model = ["dep:model2vec-rs"]
+onnx = ["dep:ort", "dep:tokenizers", "dep:half"]
+llm = ["dep:llama-cpp-2"]
+gliner = ["dep:gliner-rs", "dep:candle-core"]
+gliclass = ["dep:gliclass-candle", "dep:candle-core"]
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+model2vec-rs = { version = "=0.5.1", optional = true, default-features = false, features = ["onig", "local-only"] }
+ort = { version = "=2.0.0-rc.11", optional = true, features = ["ndarray", "half"] }
+tokenizers = { version = "0.22", optional = true }
+
+llama-cpp-2 = { version = "=0.1.161", optional = true }
+
+candle-core = { version = "0.11", optional = true }
+gliner-rs = { version = "=0.2.4", optional = true, default-features = false }
+gliclass-candle = { version = "=0.1.0", optional = true }
+
+half = { version = "2", optional = true }

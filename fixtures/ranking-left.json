@@ -1,0 +1,47 @@
+[
+  {
+    "id": "h00l",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Закупка электроэнергии"
+      }
+    }
+  },
+  {
+    "id": "h10l",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Выпуск товаров пищевой промышленности"
+      }
+    }
+  },
+  {
+    "id": "h20l",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Кап. вложения в пр-во э/э"
+      }
+    }
+  },
+  {
+    "id": "h30l",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Natural gas futures Dec 2029"
+      }
+    }
+  },
+  {
+    "id": "h40l",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Кредиторская зад-ть"
+      }
+    }
+  }
+]

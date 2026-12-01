@@ -1,0 +1,108 @@
+{
+  "description": "Match activity and product across independent fields. Reject incompatible activity or product.",
+  "left_schema": [
+    {
+      "name": "operation"
+    },
+    {
+      "name": "product"
+    }
+  ],
+  "right_schema": [
+    {
+      "name": "description"
+    }
+  ],
+  "left_samples": [
+    {
+      "id": "seed-l1",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Production"
+        },
+        "product": {
+          "type": "text",
+          "value": "oil"
+        }
+      }
+    },
+    {
+      "id": "seed-l2",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Ремонт"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    {
+      "id": "seed-l3",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Purchase"
+        },
+        "product": {
+          "type": "text",
+          "value": "heat"
+        }
+      }
+    },
+    {
+      "id": "seed-l4",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Продажа"
+        },
+        "product": {
+          "type": "text",
+          "value": "нефть"
+        }
+      }
+    }
+  ],
+  "right_samples": [
+    {
+      "id": "seed-r1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Thermal energy procurement"
+        }
+      }
+    },
+    {
+      "id": "seed-r2",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Crude oil production"
+        }
+      }
+    },
+    {
+      "id": "seed-r3",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Oil sales"
+        }
+      }
+    },
+    {
+      "id": "seed-r4",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Natural gas maintenance"
+        }
+      }
+    }
+  ]
+}

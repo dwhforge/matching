@@ -1,0 +1,127 @@
+{
+  "description": "Match activity and product across independent fields. Reject incompatible activity or product.",
+  "semantic": {
+    "id": "activities-bilingual-v03",
+    "dimensions": [
+      {
+        "id": "activity",
+        "policy": "equal",
+        "required": true,
+        "concepts": [
+          {
+            "id": "sales",
+            "aliases": [
+              "продажа",
+              "sales"
+            ],
+            "description": "selling or distributing goods to customers"
+          },
+          {
+            "id": "purchase",
+            "aliases": [
+              "покупка",
+              "purchase"
+            ],
+            "description": "acquiring or procuring goods from suppliers"
+          },
+          {
+            "id": "repair",
+            "aliases": [
+              "ремонт",
+              "maintenance"
+            ],
+            "description": "maintaining or repairing equipment"
+          },
+          {
+            "id": "production",
+            "aliases": [
+              "производство",
+              "generation"
+            ],
+            "description": "producing or generating a commodity"
+          }
+        ],
+        "description": "Type of business activity, not the commodity or company"
+      },
+      {
+        "id": "product",
+        "policy": "equal",
+        "required": true,
+        "concepts": [
+          {
+            "id": "electricity",
+            "aliases": [
+              "электроэнергия",
+              "electricity"
+            ],
+            "description": "electric power"
+          },
+          {
+            "id": "heat",
+            "aliases": [
+              "тепло",
+              "heat"
+            ],
+            "description": "thermal energy"
+          },
+          {
+            "id": "gas",
+            "aliases": [
+              "газ"
+            ],
+            "description": "natural gas commodity"
+          },
+          {
+            "id": "oil",
+            "aliases": [
+              "нефть"
+            ],
+            "description": "crude oil commodity"
+          }
+        ],
+        "description": "Product or commodity of the business activity"
+      }
+    ],
+    "stop_words": [
+      "and",
+      "и",
+      "of",
+      "for",
+      "в",
+      "на"
+    ]
+  },
+  "left": [
+    {
+      "name": "operation"
+    },
+    {
+      "name": "product"
+    }
+  ],
+  "right": [
+    {
+      "name": "description"
+    }
+  ],
+  "bindings": [
+    {
+      "dimension": "activity",
+      "left": [
+        "operation"
+      ],
+      "right": [
+        "description"
+      ]
+    },
+    {
+      "dimension": "product",
+      "left": [
+        "product"
+      ],
+      "right": [
+        "description"
+      ]
+    }
+  ]
+}

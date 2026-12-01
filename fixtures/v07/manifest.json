@@ -1,0 +1,30 @@
+[
+  {
+    "id": "economic",
+    "domain": "economic-domain.json",
+    "intent": "economic-intent.json",
+    "expert": "economic-expert.json",
+    "holdout": "economic-holdout.json"
+  },
+  {
+    "id": "finance",
+    "domain": "finance-domain.json",
+    "intent": "finance-intent.json",
+    "expert": "finance-expert.json",
+    "holdout": "finance-holdout.json"
+  },
+  {
+    "id": "futures",
+    "domain": "futures-domain.json",
+    "intent": "futures-intent.json",
+    "expert": "futures-expert.json",
+    "holdout": "futures-holdout.json"
+  },
+  {
+    "id": "organization",
+    "domain": "organization-domain.json",
+    "intent": "organization-intent.json",
+    "expert": "organization-expert.json",
+    "holdout": "organization-holdout.json"
+  }
+]

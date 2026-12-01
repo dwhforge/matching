@@ -1,0 +1,16 @@
+[package]
+name = "matching-test-cli"
+version = "0.10.0-alpha.2"
+edition = "2021"
+[features]
+default = []
+static-model = ["dwhforge-matching/static-model"]
+onnx = ["dwhforge-matching/onnx"]
+llm = ["dwhforge-matching/llm"]
+gliner = ["dwhforge-matching/gliner"]
+gliclass = ["dwhforge-matching/gliclass"]
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+dwhforge-matching = { path = "../dwhforge-matching" }

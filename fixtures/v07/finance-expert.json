@@ -1,0 +1,107 @@
+{
+  "semantic": {
+    "id": "finance",
+    "dimensions": [
+      {
+        "id": "measure",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Financial measure, accounting item or expense nature.",
+        "concepts": [
+          {
+            "id": "capex",
+            "description": "Capital expenditure or investment expenditure",
+            "aliases": []
+          },
+          {
+            "id": "opex",
+            "description": "Operating expense",
+            "aliases": []
+          },
+          {
+            "id": "receivable",
+            "description": "Amounts due from counterparties",
+            "aliases": []
+          },
+          {
+            "id": "payable",
+            "description": "Amounts due to counterparties",
+            "aliases": []
+          },
+          {
+            "id": "revenue",
+            "description": "Revenue from sales",
+            "aliases": []
+          },
+          {
+            "id": "cost",
+            "description": "Cost of sales or production",
+            "aliases": []
+          },
+          {
+            "id": "profit",
+            "description": "Profit",
+            "aliases": []
+          },
+          {
+            "id": "loss",
+            "description": "Loss",
+            "aliases": []
+          }
+        ]
+      },
+      {
+        "id": "object",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Business object, activity, counterparty category or item to which the measure relates.",
+        "concepts": []
+      }
+    ],
+    "stop_words": [
+      "the",
+      "of",
+      "for",
+      "in",
+      "на",
+      "в",
+      "по",
+      "для"
+    ]
+  },
+  "bindings": [
+    {
+      "dimension": "measure",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    },
+    {
+      "dimension": "object",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    }
+  ],
+  "top_k": 30,
+  "attribute_rules": [
+    {
+      "dimension": "measure",
+      "comparison": "closed",
+      "distinct_year_conflict": false
+    },
+    {
+      "dimension": "object",
+      "comparison": "open_semantic",
+      "distinct_year_conflict": false
+    }
+  ]
+}

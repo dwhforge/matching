@@ -1,0 +1,1278 @@
+[
+  {
+    "group": "economic-000",
+    "left": {
+      "id": "economic-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-000-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Сбыт природного газа"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-000",
+    "left": {
+      "id": "economic-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-000-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas sales"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-000",
+    "left": {
+      "id": "economic-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-000-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство природного газа"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-000",
+    "left": {
+      "id": "economic-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-000-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Закупка природного газа"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-000",
+    "left": {
+      "id": "economic-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-000-R4",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа сырой нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-001",
+    "left": {
+      "id": "economic-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-001-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство электроэнергии"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-001",
+    "left": {
+      "id": "economic-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-001-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electric power generation"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-001",
+    "left": {
+      "id": "economic-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-001-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity sales"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-001",
+    "left": {
+      "id": "economic-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-001-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity procurement"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-001",
+    "left": {
+      "id": "economic-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-001-R4",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Heat generation"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-002",
+    "left": {
+      "id": "economic-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Приобретение нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-002-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Закупка нефти"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-002",
+    "left": {
+      "id": "economic-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Приобретение нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-002-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil procurement"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-002",
+    "left": {
+      "id": "economic-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Приобретение нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-002-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Реализация нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-002",
+    "left": {
+      "id": "economic-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Приобретение нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-002-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Добыча нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-002",
+    "left": {
+      "id": "economic-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Приобретение нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-002-R4",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Приобретение газа"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-003",
+    "left": {
+      "id": "economic-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas pipeline transport"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-003-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Трубопроводная транспортировка природного газа"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-003",
+    "left": {
+      "id": "economic-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas pipeline transport"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-003-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas pipeline maintenance"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-003",
+    "left": {
+      "id": "economic-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas pipeline transport"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-003-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas pipeline storage"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-003",
+    "left": {
+      "id": "economic-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas pipeline transport"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-003-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil pipeline transport"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-004",
+    "left": {
+      "id": "economic-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт газовых компрессоров"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-004-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas compressor maintenance"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-004",
+    "left": {
+      "id": "economic-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт газовых компрессоров"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-004-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство газовых компрессоров"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-004",
+    "left": {
+      "id": "economic-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт газовых компрессоров"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-004-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа газовых компрессоров"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-004",
+    "left": {
+      "id": "economic-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт газовых компрессоров"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-004-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт нефтяных насосов"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-005",
+    "left": {
+      "id": "economic-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Хранение сжиженного природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-005-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "LNG storage"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-005",
+    "left": {
+      "id": "economic-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Хранение сжиженного природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-005-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "LNG sales"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-005",
+    "left": {
+      "id": "economic-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Хранение сжиженного природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-005-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Хранение сырой нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-006",
+    "left": {
+      "id": "economic-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Production of copper concentrate"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-006-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство медного концентрата"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-006",
+    "left": {
+      "id": "economic-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Production of copper concentrate"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-006-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Sales of copper concentrate"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-006",
+    "left": {
+      "id": "economic-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Production of copper concentrate"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-006-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Production of zinc concentrate"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-007",
+    "left": {
+      "id": "economic-007-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Сбыт тепловой энергии"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-007-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Thermal energy sales"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-007",
+    "left": {
+      "id": "economic-007-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Сбыт тепловой энергии"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-007-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Thermal energy generation"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-007",
+    "left": {
+      "id": "economic-007-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Сбыт тепловой энергии"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-007-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Сбыт электроэнергии"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-008",
+    "left": {
+      "id": "economic-008-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Поставка газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-008-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Природный газ"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_operation"
+  },
+  {
+    "group": "economic-008",
+    "left": {
+      "id": "economic-008-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Поставка газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-008-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Газовые услуги"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "ambiguous_operation"
+  },
+  {
+    "group": "economic-009",
+    "left": {
+      "id": "economic-009-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Электроэнергия"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-009-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity sales"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_operation"
+  },
+  {
+    "group": "economic-009",
+    "left": {
+      "id": "economic-009-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Электроэнергия"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-009-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_operation"
+  },
+  {
+    "group": "economic-010",
+    "left": {
+      "id": "economic-010-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil sales"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-010-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа сырой нефти"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-010",
+    "left": {
+      "id": "economic-010-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil sales"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-010-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil purchase"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-010",
+    "left": {
+      "id": "economic-010-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil sales"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-010-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil production"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-010",
+    "left": {
+      "id": "economic-010-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil sales"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-010-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil refining"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-011",
+    "left": {
+      "id": "economic-011-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Переработка нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-011-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil refining"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-011",
+    "left": {
+      "id": "economic-011-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Переработка нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-011-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Добыча нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation"
+  },
+  {
+    "group": "economic-011",
+    "left": {
+      "id": "economic-011-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Переработка нефти"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-011-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Переработка природного газа"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "economic-012",
+    "left": {
+      "id": "economic-012-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство электроэнергии в Томской области"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-012-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation in Tomsk region"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-012",
+    "left": {
+      "id": "economic-012-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство электроэнергии в Томской области"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-012-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа электроэнергии в Томской области"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-013",
+    "left": {
+      "id": "economic-013-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas production in 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-013-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство природного газа в 2029"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-013",
+    "left": {
+      "id": "economic-013-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas production in 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-013-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas sales in 2029"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-014",
+    "left": {
+      "id": "economic-014-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа сжиженного природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-014-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "LNG sales"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-014",
+    "left": {
+      "id": "economic-014-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа сжиженного природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-014-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "LNG production"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-015",
+    "left": {
+      "id": "economic-015-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil production"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-015-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Добыча нефти"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-015",
+    "left": {
+      "id": "economic-015-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil production"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-015-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-016",
+    "left": {
+      "id": "economic-016-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Реализация электроэнергии 2028"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-016-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity sales 2028"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-016",
+    "left": {
+      "id": "economic-016-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Реализация электроэнергии 2028"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-016-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство электроэнергии 2028"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  },
+  {
+    "group": "economic-017",
+    "left": {
+      "id": "economic-017-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas sales in the Northern region"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-017-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа газа в северном регионе"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "economic-017",
+    "left": {
+      "id": "economic-017-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas sales in the Northern region"
+        }
+      }
+    },
+    "right": {
+      "id": "economic-017-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas production in the Northern region"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "operation",
+    "critical": "sales_vs_production"
+  }
+]

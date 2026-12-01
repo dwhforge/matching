@@ -1,0 +1,439 @@
+[
+  {
+    "group": "futures-000",
+    "left": {
+      "id": "futures-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent crude oil futures Dec 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-000-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на нефть Brent декабрь 2029"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "futures-000",
+    "left": {
+      "id": "futures-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent crude oil futures Dec 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-000-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent crude oil futures Dec 2028"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "delivery"
+  },
+  {
+    "group": "futures-000",
+    "left": {
+      "id": "futures-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent crude oil futures Dec 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-000-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent crude oil futures Nov 2029"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "delivery"
+  },
+  {
+    "group": "futures-000",
+    "left": {
+      "id": "futures-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent crude oil futures Dec 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-000-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "WTI crude oil futures Dec 2029"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "underlying"
+  },
+  {
+    "group": "futures-001",
+    "left": {
+      "id": "futures-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на природный газ январь 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-001-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas futures January 2027"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "futures-001",
+    "left": {
+      "id": "futures-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на природный газ январь 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-001-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas futures February 2027"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "delivery"
+  },
+  {
+    "group": "futures-001",
+    "left": {
+      "id": "futures-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на природный газ январь 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-001-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas swap January 2027"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "instrument"
+  },
+  {
+    "group": "futures-002",
+    "left": {
+      "id": "futures-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gold call option March 2028"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-002-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Колл-опцион на золото март 2028"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "futures-002",
+    "left": {
+      "id": "futures-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gold call option March 2028"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-002-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gold put option March 2028"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "instrument"
+  },
+  {
+    "group": "futures-002",
+    "left": {
+      "id": "futures-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gold call option March 2028"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-002-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gold call option March 2029"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "delivery"
+  },
+  {
+    "group": "futures-002",
+    "left": {
+      "id": "futures-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gold call option March 2028"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-002-R3",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Silver call option March 2028"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "underlying"
+  },
+  {
+    "group": "futures-003",
+    "left": {
+      "id": "futures-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Пут-опцион на медь июнь 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-003-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Copper put option June 2027"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "futures-003",
+    "left": {
+      "id": "futures-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Пут-опцион на медь июнь 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-003-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Copper call option June 2027"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "instrument"
+  },
+  {
+    "group": "futures-003",
+    "left": {
+      "id": "futures-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Пут-опцион на медь июнь 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-003-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Copper put option July 2027"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "delivery"
+  },
+  {
+    "group": "futures-004",
+    "left": {
+      "id": "futures-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "WTI oil futures April 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-004-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на нефть WTI апрель 2027"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "futures-004",
+    "left": {
+      "id": "futures-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "WTI oil futures April 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-004-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Brent oil futures April 2027"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "underlying"
+  },
+  {
+    "group": "futures-004",
+    "left": {
+      "id": "futures-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "WTI oil futures April 2027"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-004-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "WTI oil futures April 2028"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "delivery"
+  },
+  {
+    "group": "futures-005",
+    "left": {
+      "id": "futures-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на алюминий"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-005-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Aluminium futures July 2027"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_delivery"
+  },
+  {
+    "group": "futures-005",
+    "left": {
+      "id": "futures-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на алюминий"
+        }
+      }
+    },
+    "right": {
+      "id": "futures-005-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Aluminium futures August 2027"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_delivery"
+  }
+]

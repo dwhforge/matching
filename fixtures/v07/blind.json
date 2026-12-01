@@ -1,0 +1,15 @@
+{
+  "left_description": "",
+  "right_description": "",
+  "match_description": "",
+  "left_schema": [
+    {
+      "name": "text"
+    }
+  ],
+  "right_schema": [
+    {
+      "name": "text"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "group": "f1l",
+    "left": {
+      "id": "f1l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f1r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа электроэнергии"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f2l",
+    "left": {
+      "id": "f2l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f2r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка электроэнергии"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f5l",
+    "left": {
+      "id": "f5l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f5r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа электроэнергии"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

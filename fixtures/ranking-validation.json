@@ -1,0 +1,222 @@
+[
+  {
+    "group": "ranking-validation:Закупка природного газа",
+    "left": {
+      "id": "v00l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Закупка природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "v00r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas buying"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-validation:Закупка природного газа",
+    "left": {
+      "id": "v01l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Закупка природного газа"
+        }
+      }
+    },
+    "right": {
+      "id": "v01r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas sales"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-validation:Производство тепловой энергии",
+    "left": {
+      "id": "v10l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство тепловой энергии"
+        }
+      }
+    },
+    "right": {
+      "id": "v10r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Heat generation"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-validation:Производство тепловой энергии",
+    "left": {
+      "id": "v11l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство тепловой энергии"
+        }
+      }
+    },
+    "right": {
+      "id": "v11r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Heat consumption"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-validation:Кап. вложения в производство газа",
+    "left": {
+      "id": "v20l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в производство газа"
+        }
+      }
+    },
+    "right": {
+      "id": "v20r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas production CAPEX"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-validation:Кап. вложения в производство газа",
+    "left": {
+      "id": "v21l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в производство газа"
+        }
+      }
+    },
+    "right": {
+      "id": "v21r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas production OPEX"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-validation:Фьючерс на нефть декабрь 2029",
+    "left": {
+      "id": "v30l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на нефть декабрь 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "v30r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil futures Dec-29"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-validation:Фьючерс на нефть декабрь 2029",
+    "left": {
+      "id": "v31l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на нефть декабрь 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "v31r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Crude oil futures Dec-28"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-validation:Взнос по ДМС",
+    "left": {
+      "id": "v40l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Взнос по ДМС"
+        }
+      }
+    },
+    "right": {
+      "id": "v40r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Добровольное медицинское страхование взнос"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-validation:Взнос по ДМС",
+    "left": {
+      "id": "v41l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Взнос по ДМС"
+        }
+      }
+    },
+    "right": {
+      "id": "v41r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Взнос по ОМС"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

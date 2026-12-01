@@ -1,0 +1,418 @@
+[
+  {
+    "group": "h-ru-1",
+    "left": {
+      "id": "h-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "электроэнергия"
+        }
+      }
+    },
+    "right": {
+      "id": "h-ru-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа электроэнергия"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-ru-1",
+    "left": {
+      "id": "h-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "электроэнергия"
+        }
+      }
+    },
+    "right": {
+      "id": "h-ru-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка электроэнергия"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h-en-1",
+    "left": {
+      "id": "h-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "electricity"
+        }
+      }
+    },
+    "right": {
+      "id": "h-en-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase electricity"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-en-1",
+    "left": {
+      "id": "h-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "electricity"
+        }
+      }
+    },
+    "right": {
+      "id": "h-en-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales electricity"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h-ru-2",
+    "left": {
+      "id": "h-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "продажа"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h-ru-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа электроэнергия"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-ru-2",
+    "left": {
+      "id": "h-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "продажа"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h-ru-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа газ"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h-en-2",
+    "left": {
+      "id": "h-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "sales"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "h-en-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales electricity"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-en-2",
+    "left": {
+      "id": "h-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "sales"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "h-en-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales gas"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h-mixed-1",
+    "left": {
+      "id": "h-mixed-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "h-mixed-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales electricity"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-mixed-1",
+    "left": {
+      "id": "h-mixed-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "h-mixed-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase electricity"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h-mixed-2",
+    "left": {
+      "id": "h-mixed-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h-mixed-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка электроэнергия"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-mixed-2",
+    "left": {
+      "id": "h-mixed-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h-mixed-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа электроэнергия"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h-ru-new",
+    "left": {
+      "id": "h-ru-new-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "приобретение"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    "right": {
+      "id": "h-ru-new-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка газ"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-ru-new",
+    "left": {
+      "id": "h-ru-new-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "приобретение"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    "right": {
+      "id": "h-ru-new-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа газ"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "h-en-new",
+    "left": {
+      "id": "h-en-new-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "acquisition"
+        },
+        "product": {
+          "type": "text",
+          "value": "gas"
+        }
+      }
+    },
+    "right": {
+      "id": "h-en-new-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase gas"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h-en-new",
+    "left": {
+      "id": "h-en-new-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "acquisition"
+        },
+        "product": {
+          "type": "text",
+          "value": "gas"
+        }
+      }
+    },
+    "right": {
+      "id": "h-en-new-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales gas"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

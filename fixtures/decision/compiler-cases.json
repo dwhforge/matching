@@ -1,0 +1,5 @@
+[
+{"id":"gas","domain":"Нефтегазовая промышленность","samples":["Добыча газа","Транспортировка нефти","Gas production","Oil transportation"],"dimensions":{"activity":true,"product":true,"location":false,"time":false},"hypotheses":[{"left":"добыча","right":"production","label":"equivalent"},{"left":"газ","right":"oil","label":"conflict"}]},
+{"id":"finance","domain":"Бухгалтерский учёт","samples":["Accounts payable 2025","Дебиторская задолженность 2026","Accounts receivable 2025"],"dimensions":{"financial_measure":true,"time":true,"location":false,"product":false},"hypotheses":[{"left":"дебиторская задолженность","right":"Accounts receivable","label":"equivalent"},{"left":"Accounts payable","right":"Accounts receivable","label":"conflict"}]},
+{"id":"logistics","domain":"Logistics","samples":["Rail freight Germany","Road freight France","Железнодорожная перевозка Германия"],"dimensions":{"activity":true,"location":true,"time":false,"financial_measure":false},"hypotheses":[{"left":"Rail freight","right":"Железнодорожная перевозка","label":"equivalent"},{"left":"Germany","right":"France","label":"conflict"}]}
+]

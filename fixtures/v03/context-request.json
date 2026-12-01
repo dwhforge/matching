@@ -1,0 +1,111 @@
+{
+  "description": "Match economic indicators by activity and product. Different activities are not equivalent. A combined category may cover a narrower source activity.",
+  "left_schema": [
+    {
+      "name": "operation",
+      "description": "Activity"
+    },
+    {
+      "name": "product",
+      "description": "Product"
+    }
+  ],
+  "right_schema": [
+    {
+      "name": "description",
+      "description": "Indicator label"
+    }
+  ],
+  "left_samples": [
+    {
+      "id": "l0",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Выпуск"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    {
+      "id": "l1",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "электроэнергия"
+        }
+      }
+    },
+    {
+      "id": "l2",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Purchase"
+        },
+        "product": {
+          "type": "text",
+          "value": "gas"
+        }
+      }
+    },
+    {
+      "id": "l3",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "Generation"
+        },
+        "product": {
+          "type": "text",
+          "value": "electricity"
+        }
+      }
+    }
+  ],
+  "right_samples": [
+    {
+      "id": "r0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Natural gas production"
+        }
+      }
+    },
+    {
+      "id": "r1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Electricity sales"
+        }
+      }
+    },
+    {
+      "id": "r2",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Natural gas purchasing"
+        }
+      }
+    },
+    {
+      "id": "r3",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "Electricity production and sales"
+        }
+      }
+    }
+  ]
+}

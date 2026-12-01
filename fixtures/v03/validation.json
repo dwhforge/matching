@@ -1,0 +1,80 @@
+[
+  {
+    "group": "v1",
+    "left": {
+      "id": "l4",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "ремонт"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "r4",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "maintenance electricity"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "v2",
+    "left": {
+      "id": "l5",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "продажа"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "r5",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase electricity"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "v3",
+    "left": {
+      "id": "l6",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "покупка"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "r6",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase heat"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

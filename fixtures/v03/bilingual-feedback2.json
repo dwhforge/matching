@@ -1,0 +1,210 @@
+[
+  {
+    "group": "f2-ru-1",
+    "left": {
+      "id": "f2-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "ремонт"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-ru-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "ремонт электроэнергия"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f2-ru-1",
+    "left": {
+      "id": "f2-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "ремонт"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-ru-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа электроэнергия"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "f2-ru-2",
+    "left": {
+      "id": "f2-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "производство"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-ru-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "производство электроэнергия"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f2-ru-2",
+    "left": {
+      "id": "f2-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "производство"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-ru-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка электроэнергия"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "f2-en-1",
+    "left": {
+      "id": "f2-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "maintenance"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-en-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "repair electricity"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f2-en-1",
+    "left": {
+      "id": "f2-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "maintenance"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-en-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales electricity"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "f2-en-2",
+    "left": {
+      "id": "f2-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "purchase"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-en-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase electricity"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f2-en-2",
+    "left": {
+      "id": "f2-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "purchase"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "f2-en-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase heat"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "left_description": "",
+  "right_description": "",
+  "match_description": "Управленческий и бухгалтерский учёт",
+  "left_schema": [
+    {
+      "name": "text"
+    }
+  ],
+  "right_schema": [
+    {
+      "name": "text"
+    }
+  ]
+}

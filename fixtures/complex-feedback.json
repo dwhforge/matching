@@ -1,0 +1,134 @@
+[
+  {
+    "group": "f1l",
+    "left": {
+      "id": "f1l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f1r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа электроэнергии"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f2l",
+    "left": {
+      "id": "f2l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f2r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка электроэнергии"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f3l",
+    "left": {
+      "id": "f3l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в производство тепла"
+        }
+      }
+    },
+    "right": {
+      "id": "f3r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX generation heat"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f4l",
+    "left": {
+      "id": "f4l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения на ремонт газа"
+        }
+      }
+    },
+    "right": {
+      "id": "f4r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX maintenance gas"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f5l",
+    "left": {
+      "id": "f5l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "f5r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа электроэнергии"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "f6l",
+    "left": {
+      "id": "f6l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в производство тепла"
+        }
+      }
+    },
+    "right": {
+      "id": "f6r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "OPEX generation heat"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

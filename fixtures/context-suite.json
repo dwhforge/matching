@@ -1,0 +1,864 @@
+[
+  {
+    "context": {
+      "description": "financial-metric",
+      "semantic": {
+        "id": "financial-metric",
+        "stop_words": [],
+        "dimensions": [
+          {
+            "id": "metric",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "net-profit",
+                "aliases": [
+                  "net profit after tax",
+                  "чистая прибыль после налога"
+                ]
+              },
+              {
+                "id": "gross-profit",
+                "aliases": [
+                  "gross profit",
+                  "валовая прибыль"
+                ]
+              },
+              {
+                "id": "revenue",
+                "aliases": [
+                  "выручка без ндс",
+                  "revenue excluding vat"
+                ]
+              },
+              {
+                "id": "ar",
+                "aliases": [
+                  "дебиторская задолженность",
+                  "accounts receivable",
+                  "дебиторская зад-ть"
+                ]
+              },
+              {
+                "id": "ap",
+                "aliases": [
+                  "кредиторская задолженность",
+                  "accounts payable",
+                  "кредиторская зад-ть"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "text"
+        }
+      ],
+      "right": [
+        {
+          "name": "text"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "metric",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "financial-metric-0-l",
+        "left": {
+          "id": "financial-metric-0-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Net profit after tax"
+            }
+          }
+        },
+        "right": {
+          "id": "financial-metric-0-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Gross profit"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "financial-metric-1-l",
+        "left": {
+          "id": "financial-metric-1-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Чистая прибыль после налога"
+            }
+          }
+        },
+        "right": {
+          "id": "financial-metric-1-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Выручка без НДС"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "financial-metric-2-l",
+        "left": {
+          "id": "financial-metric-2-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Дебиторская зад-ть"
+            }
+          }
+        },
+        "right": {
+          "id": "financial-metric-2-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Accounts payable"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "financial-metric-3-l",
+        "left": {
+          "id": "financial-metric-3-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Дебиторская зад-ть"
+            }
+          }
+        },
+        "right": {
+          "id": "financial-metric-3-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Accounts receivable"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "financial-metric-4-l",
+        "left": {
+          "id": "financial-metric-4-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Gross profit adjusted"
+            }
+          }
+        },
+        "right": {
+          "id": "financial-metric-4-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Gross profit"
+            }
+          }
+        },
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "insurance",
+      "semantic": {
+        "id": "insurance",
+        "stop_words": [
+          "по"
+        ],
+        "dimensions": [
+          {
+            "id": "coverage",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "voluntary",
+                "aliases": [
+                  "дмс",
+                  "добровольное медицинское страхование"
+                ]
+              },
+              {
+                "id": "mandatory",
+                "aliases": [
+                  "омс",
+                  "обязательное медицинское страхование"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "metric",
+            "policy": "equal",
+            "required": false,
+            "concepts": [
+              {
+                "id": "premium",
+                "aliases": [
+                  "взнос",
+                  "premium"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "text"
+        }
+      ],
+      "right": [
+        {
+          "name": "text"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "coverage",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        },
+        {
+          "dimension": "metric",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "insurance-0-l",
+        "left": {
+          "id": "insurance-0-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Взнос по ДМС"
+            }
+          }
+        },
+        "right": {
+          "id": "insurance-0-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Взнос по ОМС"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "insurance-1-l",
+        "left": {
+          "id": "insurance-1-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Взнос по ДМС"
+            }
+          }
+        },
+        "right": {
+          "id": "insurance-1-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Добровольное медицинское страхование premium"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "insurance-2-l",
+        "left": {
+          "id": "insurance-2-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Взнос по ОТ"
+            }
+          }
+        },
+        "right": {
+          "id": "insurance-2-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Взнос по ДМС"
+            }
+          }
+        },
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "tax",
+      "semantic": {
+        "id": "tax",
+        "stop_words": [
+          "state"
+        ],
+        "dimensions": [
+          {
+            "id": "tax-type",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "sales-tax",
+                "aliases": [
+                  "sales tax",
+                  "налог с продаж"
+                ]
+              },
+              {
+                "id": "property-tax",
+                "aliases": [
+                  "property tax",
+                  "налог на имущество"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "jurisdiction",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "california",
+                "aliases": [
+                  "калифорния"
+                ]
+              },
+              {
+                "id": "nevada",
+                "aliases": [
+                  "невада"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "text"
+        }
+      ],
+      "right": [
+        {
+          "name": "text"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "tax-type",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        },
+        {
+          "dimension": "jurisdiction",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "tax-0-l",
+        "left": {
+          "id": "tax-0-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "California state sales tax"
+            }
+          }
+        },
+        "right": {
+          "id": "tax-0-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "California property tax"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "tax-1-l",
+        "left": {
+          "id": "tax-1-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "California state sales tax"
+            }
+          }
+        },
+        "right": {
+          "id": "tax-1-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Nevada sales tax"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "tax-2-l",
+        "left": {
+          "id": "tax-2-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "California state sales tax"
+            }
+          }
+        },
+        "right": {
+          "id": "tax-2-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Калифорния налог с продаж"
+            }
+          }
+        },
+        "expected": "match"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "legal-entity",
+      "semantic": {
+        "id": "legal-entity",
+        "stop_words": [],
+        "dimensions": [
+          {
+            "id": "entity",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "wells-bank",
+                "aliases": [
+                  "wells fargo bank na"
+                ]
+              },
+              {
+                "id": "wells-advisors",
+                "aliases": [
+                  "wells fargo advisors"
+                ]
+              },
+              {
+                "id": "tomsk-transport",
+                "aliases": [
+                  "газпром трансгаз томск"
+                ]
+              },
+              {
+                "id": "tomsk-production",
+                "aliases": [
+                  "газпром добыча томск"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "text"
+        }
+      ],
+      "right": [
+        {
+          "name": "text"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "entity",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "legal-entity-0-l",
+        "left": {
+          "id": "legal-entity-0-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Wells Fargo Bank NA"
+            }
+          }
+        },
+        "right": {
+          "id": "legal-entity-0-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Wells Fargo Advisors"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "legal-entity-1-l",
+        "left": {
+          "id": "legal-entity-1-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Газпром трансгаз Томск"
+            }
+          }
+        },
+        "right": {
+          "id": "legal-entity-1-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Газпром добыча Томск"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "legal-entity-2-l",
+        "left": {
+          "id": "legal-entity-2-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Газпром"
+            }
+          }
+        },
+        "right": {
+          "id": "legal-entity-2-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Газпром добыча Томск"
+            }
+          }
+        },
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "group",
+      "semantic": {
+        "id": "group",
+        "stop_words": [],
+        "dimensions": [
+          {
+            "id": "corporate-group",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "gazprom",
+                "aliases": [
+                  "газпром трансгаз томск",
+                  "газпром добыча томск",
+                  "газпром"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "text"
+        }
+      ],
+      "right": [
+        {
+          "name": "text"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "corporate-group",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "group-0-l",
+        "left": {
+          "id": "group-0-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Газпром трансгаз Томск"
+            }
+          }
+        },
+        "right": {
+          "id": "group-0-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Газпром добыча Томск"
+            }
+          }
+        },
+        "expected": "match"
+      }
+    ]
+  },
+  {
+    "context": {
+      "description": "futures",
+      "semantic": {
+        "id": "futures",
+        "stop_words": [],
+        "dimensions": [
+          {
+            "id": "instrument",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "oil",
+                "aliases": [
+                  "crude oil futures",
+                  "фьючерс на нефть"
+                ]
+              },
+              {
+                "id": "gas",
+                "aliases": [
+                  "natural gas futures",
+                  "фьючерс на газ"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "delivery",
+            "policy": "equal",
+            "required": true,
+            "concepts": [
+              {
+                "id": "dec2029",
+                "aliases": [
+                  "december 2029",
+                  "dec 29",
+                  "декабрь 2029"
+                ]
+              },
+              {
+                "id": "dec2028",
+                "aliases": [
+                  "december 2028",
+                  "dec 28",
+                  "декабрь 2028"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "left": [
+        {
+          "name": "text"
+        }
+      ],
+      "right": [
+        {
+          "name": "text"
+        }
+      ],
+      "bindings": [
+        {
+          "dimension": "instrument",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        },
+        {
+          "dimension": "delivery",
+          "left": [
+            "text"
+          ],
+          "right": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "group": "futures-0-l",
+        "left": {
+          "id": "futures-0-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Crude oil futures December 2029"
+            }
+          }
+        },
+        "right": {
+          "id": "futures-0-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Crude oil futures December 2028"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "futures-1-l",
+        "left": {
+          "id": "futures-1-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Фьючерс на нефть декабрь 2029"
+            }
+          }
+        },
+        "right": {
+          "id": "futures-1-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Фьючерс на нефть декабрь 2028"
+            }
+          }
+        },
+        "expected": "reject"
+      },
+      {
+        "group": "futures-2-l",
+        "left": {
+          "id": "futures-2-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Crude oil futures Dec-29"
+            }
+          }
+        },
+        "right": {
+          "id": "futures-2-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Фьючерс на нефть декабрь 2029"
+            }
+          }
+        },
+        "expected": "match"
+      },
+      {
+        "group": "futures-3-l",
+        "left": {
+          "id": "futures-3-l",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Crude oil futures December 2029"
+            }
+          }
+        },
+        "right": {
+          "id": "futures-3-r",
+          "fields": {
+            "text": {
+              "type": "text",
+              "value": "Natural gas futures December 2029"
+            }
+          }
+        },
+        "expected": "reject"
+      }
+    ]
+  }
+]

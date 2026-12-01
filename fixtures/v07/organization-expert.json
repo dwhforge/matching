@@ -1,0 +1,102 @@
+{
+  "semantic": {
+    "id": "organization",
+    "dimensions": [
+      {
+        "id": "function",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Business function or responsibility of the organizational unit.",
+        "concepts": [
+          {
+            "id": "production",
+            "description": "Production or manufacturing department",
+            "aliases": []
+          },
+          {
+            "id": "sales",
+            "description": "Sales or commercial department",
+            "aliases": []
+          },
+          {
+            "id": "procurement",
+            "description": "Procurement or purchasing department",
+            "aliases": []
+          },
+          {
+            "id": "transport",
+            "description": "Transportation or logistics operations department",
+            "aliases": []
+          },
+          {
+            "id": "maintenance",
+            "description": "Maintenance or repair department",
+            "aliases": []
+          },
+          {
+            "id": "finance",
+            "description": "Finance or accounting department",
+            "aliases": []
+          },
+          {
+            "id": "legal",
+            "description": "Legal department",
+            "aliases": []
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Geographical location or region served by the organizational unit.",
+        "concepts": []
+      }
+    ],
+    "stop_words": [
+      "the",
+      "of",
+      "for",
+      "in",
+      "на",
+      "в",
+      "по",
+      "для"
+    ]
+  },
+  "bindings": [
+    {
+      "dimension": "function",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    },
+    {
+      "dimension": "region",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    }
+  ],
+  "top_k": 30,
+  "attribute_rules": [
+    {
+      "dimension": "function",
+      "comparison": "closed",
+      "distinct_year_conflict": false
+    },
+    {
+      "dimension": "region",
+      "comparison": "open_semantic",
+      "distinct_year_conflict": false
+    }
+  ]
+}

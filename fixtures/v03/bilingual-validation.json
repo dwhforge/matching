@@ -1,0 +1,314 @@
+[
+  {
+    "group": "v-ru-1",
+    "left": {
+      "id": "v-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "нефть"
+        }
+      }
+    },
+    "right": {
+      "id": "v-ru-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа нефть"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "v-ru-1",
+    "left": {
+      "id": "v-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "нефть"
+        }
+      }
+    },
+    "right": {
+      "id": "v-ru-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка нефть"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "v-en-1",
+    "left": {
+      "id": "v-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "oil"
+        }
+      }
+    },
+    "right": {
+      "id": "v-en-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase oil"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "v-en-1",
+    "left": {
+      "id": "v-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "oil"
+        }
+      }
+    },
+    "right": {
+      "id": "v-en-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales oil"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "v-ru-2",
+    "left": {
+      "id": "v-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "покупка"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "v-ru-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка электроэнергия"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "v-ru-2",
+    "left": {
+      "id": "v-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "покупка"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "v-ru-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка тепло"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "v-en-2",
+    "left": {
+      "id": "v-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "production"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "v-en-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "production electricity"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "v-en-2",
+    "left": {
+      "id": "v-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "production"
+        },
+        "product": {
+          "type": "text",
+          "value": "elec"
+        }
+      }
+    },
+    "right": {
+      "id": "v-en-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "production heat"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "v-known-ru",
+    "left": {
+      "id": "v-known-ru-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "продажа"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    "right": {
+      "id": "v-known-ru-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа газ"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "v-known-ru",
+    "left": {
+      "id": "v-known-ru-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "продажа"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    "right": {
+      "id": "v-known-ru-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "производство газ"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "v-known-en",
+    "left": {
+      "id": "v-known-en-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "purchase"
+        },
+        "product": {
+          "type": "text",
+          "value": "gas"
+        }
+      }
+    },
+    "right": {
+      "id": "v-known-en-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase gas"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "v-known-en",
+    "left": {
+      "id": "v-known-en-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "purchase"
+        },
+        "product": {
+          "type": "text",
+          "value": "gas"
+        }
+      }
+    },
+    "right": {
+      "id": "v-known-en-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "production gas"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

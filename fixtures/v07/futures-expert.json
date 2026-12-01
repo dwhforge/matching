@@ -1,0 +1,109 @@
+{
+  "semantic": {
+    "id": "futures",
+    "dimensions": [
+      {
+        "id": "instrument",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Financial derivative instrument type.",
+        "concepts": [
+          {
+            "id": "future",
+            "description": "Futures contract",
+            "aliases": []
+          },
+          {
+            "id": "call",
+            "description": "Call option",
+            "aliases": []
+          },
+          {
+            "id": "put",
+            "description": "Put option",
+            "aliases": []
+          },
+          {
+            "id": "swap",
+            "description": "Swap contract",
+            "aliases": []
+          }
+        ]
+      },
+      {
+        "id": "underlying",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Underlying commodity, grade or benchmark of a derivative.",
+        "concepts": []
+      },
+      {
+        "id": "delivery",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Contract maturity or delivery month and year; preserve the entire date.",
+        "concepts": []
+      }
+    ],
+    "stop_words": [
+      "the",
+      "of",
+      "for",
+      "in",
+      "на",
+      "в",
+      "по",
+      "для"
+    ]
+  },
+  "bindings": [
+    {
+      "dimension": "instrument",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    },
+    {
+      "dimension": "underlying",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    },
+    {
+      "dimension": "delivery",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    }
+  ],
+  "top_k": 30,
+  "attribute_rules": [
+    {
+      "dimension": "instrument",
+      "comparison": "closed",
+      "distinct_year_conflict": false
+    },
+    {
+      "dimension": "underlying",
+      "comparison": "open_semantic",
+      "distinct_year_conflict": false
+    },
+    {
+      "dimension": "delivery",
+      "comparison": "open_semantic",
+      "distinct_year_conflict": true
+    }
+  ]
+}

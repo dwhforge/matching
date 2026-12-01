@@ -1,0 +1,180 @@
+{
+  "description": "economic-operations-v1",
+  "semantic": {
+    "id": "economic-operations-v1",
+    "stop_words": [
+      "и",
+      "в",
+      "на",
+      "по",
+      "for",
+      "and",
+      "of",
+      "in",
+      "товаров",
+      "продукции"
+    ],
+    "dimensions": [
+      {
+        "id": "activity",
+        "policy": "left_subset",
+        "description": "Economic activity",
+        "required": false,
+        "concepts": [
+          {
+            "id": "production",
+            "aliases": [
+              "производство",
+              "выпуск",
+              "добыча",
+              "generation",
+              "пр-во"
+            ],
+            "description": "The activity is production or generation"
+          },
+          {
+            "id": "sales",
+            "aliases": [
+              "продажа",
+              "реализация",
+              "sales"
+            ],
+            "description": "The activity is selling a product"
+          },
+          {
+            "id": "purchase",
+            "aliases": [
+              "покупка",
+              "закупка",
+              "приобретение"
+            ],
+            "description": "The activity is purchasing a product"
+          },
+          {
+            "id": "repair",
+            "aliases": [
+              "ремонт",
+              "maintenance"
+            ],
+            "description": "The activity is repair or maintenance"
+          }
+        ]
+      },
+      {
+        "id": "product",
+        "policy": "equal",
+        "required": true,
+        "description": "Product",
+        "concepts": [
+          {
+            "id": "gas",
+            "aliases": [
+              "газ",
+              "газа",
+              "natural gas"
+            ],
+            "description": "The product is natural gas"
+          },
+          {
+            "id": "electricity",
+            "aliases": [
+              "электроэнергия",
+              "электроэнергии",
+              "electric power"
+            ],
+            "description": "The product is electricity"
+          },
+          {
+            "id": "heat",
+            "aliases": [
+              "тепло",
+              "тепла"
+            ],
+            "description": "The product is heat"
+          },
+          {
+            "id": "microprocessor",
+            "aliases": [
+              "микропроцессоров",
+              "микропроцессорной техники",
+              "microprocessors"
+            ],
+            "description": "The product is microprocessors"
+          },
+          {
+            "id": "food",
+            "aliases": [
+              "пищевой промышленности",
+              "продукты питания",
+              "food products"
+            ],
+            "description": "The product is food"
+          }
+        ]
+      },
+      {
+        "id": "metric",
+        "policy": "equal",
+        "required": false,
+        "description": "Financial metric",
+        "concepts": [
+          {
+            "id": "capex",
+            "aliases": [
+              "капитальные вложения",
+              "capital expenditure"
+            ],
+            "description": "The metric is capital expenditure"
+          },
+          {
+            "id": "opex",
+            "aliases": [
+              "операционные расходы",
+              "operating expenditure"
+            ],
+            "description": "The metric is operating expenditure"
+          }
+        ]
+      }
+    ]
+  },
+  "left": [
+    {
+      "name": "text"
+    }
+  ],
+  "right": [
+    {
+      "name": "text"
+    }
+  ],
+  "bindings": [
+    {
+      "dimension": "activity",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    },
+    {
+      "dimension": "product",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    },
+    {
+      "dimension": "metric",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    }
+  ]
+}

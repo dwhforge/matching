@@ -1,0 +1,18 @@
+[
+{"id":"gts-gas","domain":"Нефтегазовая промышленность","left":"ГТС","right":"Газотранспортная система","label":"equivalent","blind":"unknown","wrong_domain":"Гидротехническое строительство","wrong_label":"unknown","lang":"ru"},
+{"id":"gts-water","domain":"Гидротехническое строительство","left":"ГТС","right":"Гидротехническое сооружение","label":"equivalent","blind":"unknown","wrong_domain":"Нефтегазовая промышленность","wrong_label":"unknown","lang":"ru"},
+{"id":"ir-bank","domain":"Banking","left":"IR","right":"Interest rate","label":"equivalent","blind":"unknown","wrong_domain":"Corporate communications","wrong_label":"unknown","lang":"en"},
+{"id":"ir-corp","domain":"Corporate communications","left":"IR","right":"Investor relations","label":"equivalent","blind":"unknown","wrong_domain":"Banking","wrong_label":"unknown","lang":"en"},
+{"id":"ks-gas","domain":"Нефтегазовая промышленность","left":"КС","right":"Compressor station","label":"equivalent","blind":"unknown","wrong_domain":"Информатика","wrong_label":"unknown","lang":"cross"},
+{"id":"ks-it","domain":"Информатика","left":"КС","right":"Контрольная сумма","label":"equivalent","blind":"unknown","wrong_domain":"Нефтегазовая промышленность","wrong_label":"unknown","lang":"ru"},
+{"id":"capex","domain":"Электроэнергетика","left":"Кап. вложения в пр-во э/э","right":"Electricity generation CAPEX","label":"equivalent","lang":"cross"},
+{"id":"opex","domain":"Электроэнергетика","left":"Кап. вложения в пр-во э/э","right":"Electricity generation OPEX","label":"conflict","lang":"cross"},
+{"id":"futures","domain":"Commodity derivatives","left":"Natural gas futures Dec 2029","right":"Natural gas futures Dec 2028","label":"conflict","lang":"en"},
+{"id":"ap","domain":"Бухгалтерский учёт","left":"Кредиторская задолженность","right":"Accounts payable","label":"equivalent","lang":"cross"},
+{"id":"ar","domain":"Бухгалтерский учёт","left":"Кредиторская задолженность","right":"Accounts receivable","label":"conflict","lang":"cross"},
+{"id":"insurance","domain":"Страхование","left":"ДМС","right":"ОМС","label":"conflict","lang":"ru"},
+{"id":"logistics","domain":"Logistics","left":"Road and rail freight","right":"Rail freight","label":"left_broader","lang":"en"},
+{"id":"retail","domain":"Retail","left":"Men's running shoes","right":"Running shoes","label":"left_narrower","lang":"en"},
+{"id":"cloud","domain":"Cloud computing","left":"Azure and AWS","right":"AWS and GCP","label":"overlap","lang":"en"},
+{"id":"gas-activity","domain":"Нефтегазовая промышленность","left":"Добыча газа","right":"Транспортировка газа","label":"conflict","lang":"ru"}
+]

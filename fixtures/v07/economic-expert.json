@@ -1,0 +1,102 @@
+{
+  "semantic": {
+    "id": "economic",
+    "dimensions": [
+      {
+        "id": "activity",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Business operation: what action is performed, not its object.",
+        "concepts": [
+          {
+            "id": "production",
+            "description": "Creating, extracting or generating a product",
+            "aliases": []
+          },
+          {
+            "id": "sale",
+            "description": "Selling or commercial realization of a product",
+            "aliases": []
+          },
+          {
+            "id": "purchase",
+            "description": "Acquiring or procuring a product",
+            "aliases": []
+          },
+          {
+            "id": "transport",
+            "description": "Moving or transporting a product",
+            "aliases": []
+          },
+          {
+            "id": "maintenance",
+            "description": "Repairing or maintaining an asset",
+            "aliases": []
+          },
+          {
+            "id": "storage",
+            "description": "Storing a product",
+            "aliases": []
+          },
+          {
+            "id": "processing",
+            "description": "Processing or refining a product",
+            "aliases": []
+          }
+        ]
+      },
+      {
+        "id": "object",
+        "kind": "semantic",
+        "policy": "equal",
+        "required": true,
+        "description": "Product, commodity or asset on which the operation is performed.",
+        "concepts": []
+      }
+    ],
+    "stop_words": [
+      "the",
+      "of",
+      "for",
+      "in",
+      "на",
+      "в",
+      "по",
+      "для"
+    ]
+  },
+  "bindings": [
+    {
+      "dimension": "activity",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    },
+    {
+      "dimension": "object",
+      "left": [
+        "text"
+      ],
+      "right": [
+        "text"
+      ]
+    }
+  ],
+  "top_k": 30,
+  "attribute_rules": [
+    {
+      "dimension": "activity",
+      "comparison": "closed",
+      "distinct_year_conflict": false
+    },
+    {
+      "dimension": "object",
+      "comparison": "open_semantic",
+      "distinct_year_conflict": false
+    }
+  ]
+}

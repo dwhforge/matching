@@ -1,0 +1,91 @@
+{
+  "description": "economic-structured",
+  "semantic": {
+    "id": "economic-structured",
+    "dimensions": [
+      {
+        "id": "activity",
+        "policy": "equal",
+        "required": true,
+        "concepts": [
+          {
+            "id": "sales",
+            "aliases": [
+              "продажа",
+              "sales"
+            ]
+          },
+          {
+            "id": "purchase",
+            "aliases": [
+              "покупка",
+              "purchase"
+            ]
+          },
+          {
+            "id": "repair",
+            "aliases": [
+              "ремонт",
+              "maintenance"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "product",
+        "policy": "equal",
+        "required": true,
+        "concepts": [
+          {
+            "id": "electricity",
+            "aliases": [
+              "электроэнергия",
+              "electricity"
+            ]
+          },
+          {
+            "id": "heat",
+            "aliases": [
+              "тепло",
+              "heat"
+            ]
+          }
+        ]
+      }
+    ],
+    "stop_words": []
+  },
+  "left": [
+    {
+      "name": "operation"
+    },
+    {
+      "name": "product"
+    }
+  ],
+  "right": [
+    {
+      "name": "description"
+    }
+  ],
+  "bindings": [
+    {
+      "dimension": "activity",
+      "left": [
+        "operation"
+      ],
+      "right": [
+        "description"
+      ]
+    },
+    {
+      "dimension": "product",
+      "left": [
+        "product"
+      ],
+      "right": [
+        "description"
+      ]
+    }
+  ]
+}

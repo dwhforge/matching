@@ -1,0 +1,15 @@
+{
+  "left_description": "",
+  "right_description": "",
+  "match_description": "Энергетика и экономическая деятельность",
+  "left_schema": [
+    {
+      "name": "text"
+    }
+  ],
+  "right_schema": [
+    {
+      "name": "text"
+    }
+  ]
+}

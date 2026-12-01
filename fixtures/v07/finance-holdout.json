@@ -1,0 +1,531 @@
+[
+  {
+    "group": "finance-000",
+    "left": {
+      "id": "finance-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Капитальные затраты на газопровод"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-000-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas pipeline CAPEX"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "finance-000",
+    "left": {
+      "id": "finance-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Капитальные затраты на газопровод"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-000-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas pipeline OPEX"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "measure"
+  },
+  {
+    "group": "finance-000",
+    "left": {
+      "id": "finance-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Капитальные затраты на газопровод"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-000-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Капитальные затраты на нефтепровод"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "finance-001",
+    "left": {
+      "id": "finance-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation operating expenses"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-001-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Операционные затраты на производство электроэнергии"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "finance-001",
+    "left": {
+      "id": "finance-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation operating expenses"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-001-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation capital expenditure"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "measure"
+  },
+  {
+    "group": "finance-001",
+    "left": {
+      "id": "finance-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation operating expenses"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-001-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity distribution operating expenses"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "finance-002",
+    "left": {
+      "id": "finance-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Дебиторская задолженность покупателей"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-002-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Trade receivables from customers"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "finance-002",
+    "left": {
+      "id": "finance-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Дебиторская задолженность покупателей"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-002-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кредиторская задолженность покупателей"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "measure"
+  },
+  {
+    "group": "finance-002",
+    "left": {
+      "id": "finance-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Дебиторская задолженность покупателей"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-002-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Дебиторская задолженность поставщиков"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "finance-003",
+    "left": {
+      "id": "finance-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Supplier accounts payable"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-003-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кредиторская задолженность поставщикам"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "finance-003",
+    "left": {
+      "id": "finance-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Supplier accounts payable"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-003-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Supplier accounts receivable"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "measure"
+  },
+  {
+    "group": "finance-003",
+    "left": {
+      "id": "finance-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Supplier accounts payable"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-003-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Employee accounts payable"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "finance-004",
+    "left": {
+      "id": "finance-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выручка от продажи газа"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-004-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas sales revenue"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "finance-004",
+    "left": {
+      "id": "finance-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выручка от продажи газа"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-004-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Себестоимость продажи газа"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "measure"
+  },
+  {
+    "group": "finance-004",
+    "left": {
+      "id": "finance-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выручка от продажи газа"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-004-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выручка от продажи нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "finance-005",
+    "left": {
+      "id": "finance-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil sales cost"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-005-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Себестоимость продажи нефти"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "finance-005",
+    "left": {
+      "id": "finance-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil sales cost"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-005-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil sales revenue"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "measure"
+  },
+  {
+    "group": "finance-005",
+    "left": {
+      "id": "finance-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Oil sales cost"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-005-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas sales cost"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "finance-006",
+    "left": {
+      "id": "finance-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Прибыль от транспортировки газа"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-006-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas transportation profit"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "finance-006",
+    "left": {
+      "id": "finance-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Прибыль от транспортировки газа"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-006-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas transportation loss"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "measure"
+  },
+  {
+    "group": "finance-006",
+    "left": {
+      "id": "finance-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Прибыль от транспортировки газа"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-006-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Прибыль от транспортировки нефти"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "object"
+  },
+  {
+    "group": "finance-007",
+    "left": {
+      "id": "finance-007-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Затраты на компрессорную станцию"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-007-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Compressor station CAPEX"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_expense_kind"
+  },
+  {
+    "group": "finance-007",
+    "left": {
+      "id": "finance-007-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Затраты на компрессорную станцию"
+        }
+      }
+    },
+    "right": {
+      "id": "finance-007-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Compressor station OPEX"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_expense_kind"
+  }
+]

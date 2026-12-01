@@ -1,0 +1,13 @@
+{
+  "min_support": 2,
+  "min_validation_groups": 2,
+  "projection": {
+    "encoder_id": "model2vec",
+    "rank": 8,
+    "epochs": 200,
+    "learning_rate": 0.1,
+    "margin": 2.0,
+    "regularization": 0.001,
+    "min_groups": 2
+  }
+}

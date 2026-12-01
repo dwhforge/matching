@@ -1,0 +1,210 @@
+[
+  {
+    "group": "f1-ru-1",
+    "left": {
+      "id": "f1-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-ru-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа газ"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f1-ru-1",
+    "left": {
+      "id": "f1-ru-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "газ"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-ru-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "покупка газ"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "f1-ru-2",
+    "left": {
+      "id": "f1-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "тепло"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-ru-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа тепло"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f1-ru-2",
+    "left": {
+      "id": "f1-ru-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "сбыт"
+        },
+        "product": {
+          "type": "text",
+          "value": "тепло"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-ru-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "производство тепло"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "f1-en-1",
+    "left": {
+      "id": "f1-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "gas"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-en-1-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase gas"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f1-en-1",
+    "left": {
+      "id": "f1-en-1-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "gas"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-en-1-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "sales gas"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "f1-en-2",
+    "left": {
+      "id": "f1-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "heat"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-en-2-R0",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "purchase heat"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f1-en-2",
+    "left": {
+      "id": "f1-en-2-L",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "procurement"
+        },
+        "product": {
+          "type": "text",
+          "value": "heat"
+        }
+      }
+    },
+    "right": {
+      "id": "f1-en-2-R1",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "production heat"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

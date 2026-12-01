@@ -1,0 +1,332 @@
+[
+  {
+    "group": "k1l",
+    "left": {
+      "id": "k1l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка газа"
+        }
+      }
+    },
+    "right": {
+      "id": "k1r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа газа"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "k2l",
+    "left": {
+      "id": "k2l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Покупка газа"
+        }
+      }
+    },
+    "right": {
+      "id": "k2r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Закупка газа"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "k3l",
+    "left": {
+      "id": "k3l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выпуск товаров пищевой промышленности"
+        }
+      }
+    },
+    "right": {
+      "id": "k3r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа товаров пищевой промышленности"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "k4l",
+    "left": {
+      "id": "k4l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство микропроцессорной техники"
+        }
+      }
+    },
+    "right": {
+      "id": "k4r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство и продажа микропроцессоров"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "k5l",
+    "left": {
+      "id": "k5l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство и продажа микропроцессоров"
+        }
+      }
+    },
+    "right": {
+      "id": "k5r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа микропроцессоров"
+        }
+      }
+    },
+    "expected": "review"
+  },
+  {
+    "group": "k6l",
+    "left": {
+      "id": "k6l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX generation gas Dec-29"
+        }
+      }
+    },
+    "right": {
+      "id": "k6r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX generation gas декабрь 2028"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "k7l",
+    "left": {
+      "id": "k7l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX generation gas Dec-29"
+        }
+      }
+    },
+    "right": {
+      "id": "k7r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX generation gas декабрь 2029"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "k8l",
+    "left": {
+      "id": "k8l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "факт покупка газа"
+        }
+      }
+    },
+    "right": {
+      "id": "k8r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "план покупка газа"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "k9l",
+    "left": {
+      "id": "k9l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX покупка газа"
+        }
+      }
+    },
+    "right": {
+      "id": "k9r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "OPEX покупка газа"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "k10l",
+    "left": {
+      "id": "k10l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "не покупка газа"
+        }
+      }
+    },
+    "right": {
+      "id": "k10r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "покупка газа"
+        }
+      }
+    },
+    "expected": "review"
+  },
+  {
+    "group": "k11l",
+    "left": {
+      "id": "k11l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "покупка неизвестного товара"
+        }
+      }
+    },
+    "right": {
+      "id": "k11r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "покупка газа"
+        }
+      }
+    },
+    "expected": "review"
+  },
+  {
+    "group": "k12l",
+    "left": {
+      "id": "k12l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонт э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "k12r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity maintenance"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "k13l",
+    "left": {
+      "id": "k13l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "k13r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity purchase"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "k14l",
+    "left": {
+      "id": "k14l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в пр-во газа"
+        }
+      }
+    },
+    "right": {
+      "id": "k14r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Gas production CAPEX"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "k15l",
+    "left": {
+      "id": "k15l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения продажа газа"
+        }
+      }
+    },
+    "right": {
+      "id": "k15r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "OPEX sales gas"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

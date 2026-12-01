@@ -1,0 +1,92 @@
+[
+  {
+    "id": "h00r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Electricity purchase"
+      }
+    }
+  },
+  {
+    "id": "h01r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Electricity sales"
+      }
+    }
+  },
+  {
+    "id": "h10r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Производство продукции пищевой промышленности"
+      }
+    }
+  },
+  {
+    "id": "h11r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Продажа товаров пищевой промышленности"
+      }
+    }
+  },
+  {
+    "id": "h20r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Electricity generation CAPEX"
+      }
+    }
+  },
+  {
+    "id": "h21r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Electricity generation OPEX"
+      }
+    }
+  },
+  {
+    "id": "h30r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Фьючерс на газ декабрь 2029"
+      }
+    }
+  },
+  {
+    "id": "h31r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Фьючерс на газ декабрь 2028"
+      }
+    }
+  },
+  {
+    "id": "h40r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Accounts payable"
+      }
+    }
+  },
+  {
+    "id": "h41r",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Accounts receivable"
+      }
+    }
+  }
+]

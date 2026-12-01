@@ -1,0 +1,462 @@
+[
+  {
+    "group": "organization-000",
+    "left": {
+      "id": "organization-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Отдел продаж Томск"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-000-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Tomsk sales department"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "organization-000",
+    "left": {
+      "id": "organization-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Отдел продаж Томск"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-000-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Отдел производства Томск"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "function"
+  },
+  {
+    "group": "organization-000",
+    "left": {
+      "id": "organization-000-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Отдел продаж Томск"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-000-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Отдел продаж Омск"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "region"
+  },
+  {
+    "group": "organization-001",
+    "left": {
+      "id": "organization-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Omsk production department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-001-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производственный отдел Омск"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "organization-001",
+    "left": {
+      "id": "organization-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Omsk production department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-001-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Omsk sales department"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "function"
+  },
+  {
+    "group": "organization-001",
+    "left": {
+      "id": "organization-001-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Omsk production department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-001-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Tomsk production department"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "region"
+  },
+  {
+    "group": "organization-002",
+    "left": {
+      "id": "organization-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Департамент закупок Москва"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-002-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Moscow procurement department"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "organization-002",
+    "left": {
+      "id": "organization-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Департамент закупок Москва"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-002-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Департамент продаж Москва"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "function"
+  },
+  {
+    "group": "organization-002",
+    "left": {
+      "id": "organization-002-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Департамент закупок Москва"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-002-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Департамент закупок Санкт-Петербург"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "region"
+  },
+  {
+    "group": "organization-003",
+    "left": {
+      "id": "organization-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Kazan maintenance department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-003-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ремонтный отдел Казань"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "organization-003",
+    "left": {
+      "id": "organization-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Kazan maintenance department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-003-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Kazan production department"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "function"
+  },
+  {
+    "group": "organization-003",
+    "left": {
+      "id": "organization-003-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Kazan maintenance department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-003-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Ufa maintenance department"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "region"
+  },
+  {
+    "group": "organization-004",
+    "left": {
+      "id": "organization-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Юридический отдел Пермь"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-004-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Perm legal department"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "organization-004",
+    "left": {
+      "id": "organization-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Юридический отдел Пермь"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-004-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Финансовый отдел Пермь"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "function"
+  },
+  {
+    "group": "organization-004",
+    "left": {
+      "id": "organization-004-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Юридический отдел Пермь"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-004-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Юридический отдел Тюмень"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "region"
+  },
+  {
+    "group": "organization-005",
+    "left": {
+      "id": "organization-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Novosibirsk transport department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-005-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Транспортный отдел Новосибирск"
+        }
+      }
+    },
+    "expected": "match",
+    "contrast": "equivalent"
+  },
+  {
+    "group": "organization-005",
+    "left": {
+      "id": "organization-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Novosibirsk transport department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-005-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Novosibirsk maintenance department"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "function"
+  },
+  {
+    "group": "organization-005",
+    "left": {
+      "id": "organization-005-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Novosibirsk transport department"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-005-R2",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Omsk transport department"
+        }
+      }
+    },
+    "expected": "reject",
+    "contrast": "region"
+  },
+  {
+    "group": "organization-006",
+    "left": {
+      "id": "organization-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Отдел продаж"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-006-R0",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Moscow sales department"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_region"
+  },
+  {
+    "group": "organization-006",
+    "left": {
+      "id": "organization-006-L",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Отдел продаж"
+        }
+      }
+    },
+    "right": {
+      "id": "organization-006-R1",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Tomsk sales department"
+        }
+      }
+    },
+    "expected": "review",
+    "contrast": "missing_region"
+  }
+]

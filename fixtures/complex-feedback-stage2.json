@@ -1,0 +1,68 @@
+[
+  {
+    "group": "f3l",
+    "left": {
+      "id": "f3l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в производство тепла"
+        }
+      }
+    },
+    "right": {
+      "id": "f3r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX generation heat"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f4l",
+    "left": {
+      "id": "f4l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения на ремонт газа"
+        }
+      }
+    },
+    "right": {
+      "id": "f4r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "CAPEX maintenance gas"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "f6l",
+    "left": {
+      "id": "f6l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в производство тепла"
+        }
+      }
+    },
+    "right": {
+      "id": "f6r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "OPEX generation heat"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

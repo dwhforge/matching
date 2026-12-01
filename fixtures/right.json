@@ -1,0 +1,47 @@
+[
+  {
+    "id": "r1",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Производство и продажа микропроцессоров"
+      }
+    }
+  },
+  {
+    "id": "r2",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Продажа газа"
+      }
+    }
+  },
+  {
+    "id": "r3",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Закупка газа"
+      }
+    }
+  },
+  {
+    "id": "r4",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Capital expenditure for electricity generation and sales"
+      }
+    }
+  },
+  {
+    "id": "r5",
+    "fields": {
+      "text": {
+        "type": "text",
+        "value": "Electricity generation OPEX"
+      }
+    }
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "group": "ranking-holdout:Закупка электроэнергии",
+    "left": {
+      "id": "h00l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Закупка электроэнергии"
+        }
+      }
+    },
+    "right": {
+      "id": "h00r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity purchase"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-holdout:Закупка электроэнергии",
+    "left": {
+      "id": "h01l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Закупка электроэнергии"
+        }
+      }
+    },
+    "right": {
+      "id": "h01r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity sales"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-holdout:Выпуск товаров пищевой промышленности",
+    "left": {
+      "id": "h10l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выпуск товаров пищевой промышленности"
+        }
+      }
+    },
+    "right": {
+      "id": "h10r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Производство продукции пищевой промышленности"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-holdout:Выпуск товаров пищевой промышленности",
+    "left": {
+      "id": "h11l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Выпуск товаров пищевой промышленности"
+        }
+      }
+    },
+    "right": {
+      "id": "h11r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Продажа товаров пищевой промышленности"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-holdout:Кап. вложения в пр-во э/э",
+    "left": {
+      "id": "h20l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в пр-во э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h20r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation CAPEX"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-holdout:Кап. вложения в пр-во э/э",
+    "left": {
+      "id": "h21l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кап. вложения в пр-во э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "h21r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Electricity generation OPEX"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-holdout:Natural gas futures Dec 2029",
+    "left": {
+      "id": "h30l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas futures Dec 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "h30r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на газ декабрь 2029"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-holdout:Natural gas futures Dec 2029",
+    "left": {
+      "id": "h31l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Natural gas futures Dec 2029"
+        }
+      }
+    },
+    "right": {
+      "id": "h31r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Фьючерс на газ декабрь 2028"
+        }
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "group": "ranking-holdout:Кредиторская зад-ть",
+    "left": {
+      "id": "h40l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кредиторская зад-ть"
+        }
+      }
+    },
+    "right": {
+      "id": "h40r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Accounts payable"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "ranking-holdout:Кредиторская зад-ть",
+    "left": {
+      "id": "h41l",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Кредиторская зад-ть"
+        }
+      }
+    },
+    "right": {
+      "id": "h41r",
+      "fields": {
+        "text": {
+          "type": "text",
+          "value": "Accounts receivable"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]

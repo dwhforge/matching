@@ -1,0 +1,54 @@
+[
+  {
+    "group": "h1",
+    "left": {
+      "id": "l7",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "sales"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "r7",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "продажа электроэнергия"
+        }
+      }
+    },
+    "expected": "match"
+  },
+  {
+    "group": "h2",
+    "left": {
+      "id": "l8",
+      "fields": {
+        "operation": {
+          "type": "text",
+          "value": "maintenance"
+        },
+        "product": {
+          "type": "text",
+          "value": "э/э"
+        }
+      }
+    },
+    "right": {
+      "id": "r8",
+      "fields": {
+        "description": {
+          "type": "text",
+          "value": "ремонт тепло"
+        }
+      }
+    },
+    "expected": "reject"
+  }
+]
