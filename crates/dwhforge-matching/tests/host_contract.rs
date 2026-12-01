@@ -141,3 +141,42 @@ fn llm_panel()->(PreparedMatcher,Record){
     }
     assert_eq!(provider.calls,0);
 }
+
+#[test]
+fn quantity_gate_is_explicit_and_returns_normalized_evidence() {
+    let request=req(&["item"],&["label"],"same type and exact capacity",&[]);
+    let rules=vec![MatchRule::Semantic{left:vec!["item".into()],right:vec!["label".into()],condition:"same type".into()},MatchRule::Quantity{left:"item".into(),right:"label".into(),dimension:QuantityDimension::Volume}];
+    let right=vec![record("good",&[("label",s("Наконечник 0,1 мл"))]),record("wrong",&[("label",s("Pipette tip 1000 µL"))]),record("missing",&[("label",s("Pipette tip"))]),record("range",&[("label",s("Pipette tip 100–200 µL"))])];
+    let left=record("l",&[("item",s("Pipette tip 100 µL"))]);
+    let m=PreparedMatcher::prepare(plan(request.clone(),rules.clone(),None),right.clone(),snap(),None).unwrap();
+    let o=SearchOptions::default();let sh=m.retrieve(&left,o,None).unwrap();assert_eq!(sh.result().hard_excluded,1);
+    let mut scorer=|_:&str,r:&str,_:&str,_:bool|{assert!(!r.contains("1000"));Ok(if r.contains("Наконечник"){0.7}else{0.99})};
+    let ranked=m.rank(&sh,o,Some(&mut scorer)).unwrap();assert_eq!(ranked.candidates[0].right_id,"good");assert_ne!(ranked.corridor,ReviewCorridor::Green);
+    let ev=&ranked.candidates[0].evidence[1];assert_eq!(ev.decision,Decision::Match);let d=ev.detail.as_ref().unwrap();assert!(d.left_quantity.is_some());assert_eq!(d.left_quantity,d.right_quantity);
+    for c in ranked.candidates.iter().filter(|c|c.right_id!="good"){assert_eq!(c.evidence[1].decision,Decision::Review);}
+    // Same physical data, capacity omitted from the explicit plan: no quantity gate.
+    let m=PreparedMatcher::prepare(plan(request,vec![rules[0].clone()],None),right,snap(),None).unwrap();assert_eq!(m.retrieve(&left,o,None).unwrap().result().hard_excluded,0);
+}
+
+#[test]
+fn minimum_aggregation_uses_weakest_aspect_without_claiming_identity() {
+    let rules=vec![MatchRule::Semantic{left:vec!["k".into()],right:vec!["k".into()],condition:"kind".into()},MatchRule::Semantic{left:vec!["k".into()],right:vec!["k".into()],condition:"quantity".into()}];
+    let m=PreparedMatcher::prepare(plan(req(&["k"],&["k"],"kind and quantity",&[]),rules,None),vec![record("a",&[("k",s("a"))]),record("b",&[("k",s("b"))])],snap(),None).unwrap();
+    let l=record("l",&[("k",s("x"))]);
+    for (aggregation,winner) in [(RankAggregation::Mean,"a"),(RankAggregation::Minimum,"b")] {
+        let o=SearchOptions{aggregation,..Default::default()};let sh=m.retrieve(&l,o,None).unwrap();
+        let mut scorer=|_:&str,r:&str,c:&str,_:bool|Ok(match (r,c){("a","kind")=>1.0,("a",_)=>0.5,_=>0.7});
+        let result=m.rank(&sh,o,Some(&mut scorer)).unwrap();assert_eq!(result.candidates[0].right_id,winner);assert_ne!(result.corridor,ReviewCorridor::Green);
+    }
+}
+
+#[test]
+fn compile_once_then_execute_many_with_no_provider() {
+    let mut count=0;
+    let mut compiler=HostContextCompiler{identity:"mock-host".into(),propose_fn:|r:&CompileRequest|{count+=1;assert_eq!(r.intent.left_schema[0].name,"item");Ok(ContextProposalV10{rules:vec![MatchRule::Quantity{left:"item".into(),right:"label".into(),dimension:QuantityDimension::Volume}],as_of_field:None})}};
+    let p=compile_context_plan(req(&["item"],&["label"],"same volume",&[]),&mut compiler).unwrap();drop(compiler);
+    let p:AssistedPlan=serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();
+    let m=PreparedMatcher::prepare(p,vec![record("r",&[("label",s("1 mL"))])],snap(),None).unwrap();
+    for v in ["1000 µL","1 мл","0.001 L"]{assert_eq!(evaluate(&m,&record("l",&[("item",s(v))])).candidates[0].right_id,"r");}
+    assert_eq!(count,1);
+}

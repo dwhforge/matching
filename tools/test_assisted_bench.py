@@ -16,7 +16,7 @@ class AssistedTests(unittest.TestCase):
             self.assertEqual(with_llm_approaches(['fuzzy']),['fuzzy'])
             with self.assertRaises(ValueError):with_llm_approaches(['fuzzy-llm'])
             os.environ['ASSISTED_LLM_RANK']='1'
-            self.assertEqual(with_llm_approaches(['fuzzy','frida-reranker']),['fuzzy','frida-reranker','fuzzy-llm','frida-reranker-llm'])
+            with self.assertRaises(ValueError):with_llm_approaches(['fuzzy','frida-reranker'])
     def test_fixtures(self):
         gs=list(groups());self.assertEqual(len(gs),12)
         for g in gs:

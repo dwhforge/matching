@@ -9,7 +9,8 @@ PROMPT='''Compile an executable assisted matching plan from three task descripti
 {"kind":"exact","left":"physical field","right":"physical field"} for dedicated typed literal fields;
 {"kind":"canonical","left":"field","right":"field","left_namespace":"registered namespace","right_namespace":"registered namespace"} for aliases across registered code/name catalogs;
 {"kind":"structural","left":"field","right":"field","short_year_century":2000 or null} ONLY if full literal identifier identity is required with case/whitespace and month/year spelling normalization. Unknown literal token substitutions at aligned positions conflict; no translation or arbitrary abbreviations. Use a century only when explicitly specified by the user;
-{"kind":"semantic","left":["field"],"right":["field"],"condition":"meaningful comparison instruction"} for contextual similarity, implicit attributes or translation;
+{"kind":"quantity","left":"field","right":"field","dimension":"volume" or "mass" or "length"} for exact comparison of explicitly unit-qualified single quantities; use ONLY when that dimension is required and the descriptions identify one quantity of that dimension per field. Missing/ambiguous quantities stay unresolved; no inferred units or tolerance;
+{"kind":"semantic","left":["field"],"right":["field"],"condition":"meaningful comparison instruction"} for contextual similarity, implicit attributes or translation. Split independent mandatory semantic aspects into separate rules when useful; avoid duplicating a quantity rule as a semantic rule;
 {"kind":"relation","left":["field"],"right":["field"],"condition":"directed relationship LEFT to RIGHT","exclusive":true or false} for ownership, affiliation or classification. Use registered host facts, never invent them.
 All physical field names and namespace IDs must exist in the request. Use the temporal field when the task requires historical matching. Do not treat unknown data as conflict. Do not use exact or structural on open natural-language names requiring semantic comparison. Include every mandatory aspect; do not repeat equivalent rules. No arbitrary code, examples, data, dictionaries, thresholds or extra keys. Output JSON only.'''
 def validate(req):
@@ -20,10 +21,6 @@ def validate(req):
 
 def rust(cli,args,timeout=3600,resources=None):
     env={k:v for k,v in os.environ.items() if not k.startswith('COMPILER_')}
-    if len(args)==3 and args[0]=='assisted' and str(args[2]).endswith('-llm'):
-        if os.getenv('ASSISTED_LLM_RANK')!='1': raise ValueError('explicit synthetic-data LLM opt-in required')
-        env.update({k:v for k,v in os.environ.items() if k.startswith('COMPILER_')})
-        env['ASSISTED_LLM_SCRIPT']=str(Path(__file__).with_name('host_llm_rank.py').resolve())
     cmd=[str(cli),*map(str,args)]
     if resources is not None and Path("/usr/bin/time").is_file():cmd=["/usr/bin/time","-v","-o",str(resources),*cmd]
     p=subprocess.run(cmd,env=env,text=True,capture_output=True,timeout=timeout)
@@ -71,7 +68,7 @@ def report(g,out,results,errors,mode):
     lines=[f'# {g["id"]} — {mode}','## Цель и гипотеза',g['request']['intent']['match_description'],'Проверяем попадание правильного ID в shortlist, затем позицию после ранжирования. Контрольный набор синтетический, не закрытый holdout. Ни одна рекомендация не записывает KeyMap.','## Входы и ожидаемые результаты',block(g['request']), 'RIGHT (полный набор исходных записей до масштабирования):',table(['ID','Fields'],[(r['id'],r['fields']) for r in g['right']]),f'Масштаб: {g["scale"] or len(g["right"])} RIGHT. При scale Rust добавляет `Synthetic reference object {{i:06}} / Каталожная позиция {{i:06}}` до указанного размера; это диагностические distractors, не реальные бизнес-данные.',table(['LEFT ID','Fields','Gold IDs','Dangerous IDs'],[(q['left']['id'],q['left']['fields'],q['expected_ids'],q['dangerous_ids']) for q in g['queries']]),'## Справочники и факты',block(g['snapshot']),'## Правило и трансформации']
     if (out/'plan.json').exists():lines.extend([block(json.loads((out/'plan.json').read_text())),block(json.loads((out/'compile-meta.json').read_text())), 'SHA-256 suite: '+hashlib.sha256((out/'suite.json').read_bytes()).hexdigest() if (out/'suite.json').exists() else 'Suite not executed.'])
     else:lines.append('BLOCKED: план не скомпилирован.')
-    lines+=['Точные значения типизированы; каталог использует case/space normalization, интервалы [from,to); Structural нормализует календарный синтаксис, сохраняет прочие literal tokens; конфликт обязательного правила исключает пару; неизвестное сохраняет её. Retrieval — полный перебор acquired RIGHT, lexical trigram Jaccard, опционально FRIDA cosine и RRF (k=60), детерминированные доказательства приоритетны. Ranking — среднее свидетельств по обязательным правилам; CASE cosine преобразуется (s+1)/2; reranker — собственный score, направленный для отношений. Green только при полном наборе и единственном полностью детерминированно подтверждённом кандидате. Score не вероятность.','Optional GLiNER: open-span extraction with confidence >= 0.7; GLiClass: existing bidirectional comparator, equivalent=1, conflict=0, uncertain=0.5; no inferred relation fact; missing/multiple spans=0.5. These are optional ablations. [Model identities](../../model-identities.json).','LLM enhancement is opt-in on synthetic fixtures only. Local scores are retained; the host provides a bounded request and model label. Combined score = (1-weight)*local_score + weight*LLM score. Failures preserve original ranks. LLM cannot add candidates or promote to Green. See enhancement status per row and llm_calls/applied/failed.','## Результаты']
+    lines+=['Точные значения типизированы; каталог использует case/space normalization, интервалы [from,to); Structural нормализует календарный синтаксис, сохраняет прочие literal tokens; конфликт обязательного правила исключает пару; неизвестное сохраняет её. Retrieval — полный перебор acquired RIGHT, lexical trigram Jaccard, опционально FRIDA cosine и RRF (k=60), детерминированные доказательства приоритетны. Ranking — mean (default) or minimum (explicit ablation) over required rule evidence; Quantity compares an explicitly selected dimension using exact unit conversion, abstains on unresolved syntax; CASE cosine преобразуется (s+1)/2; reranker — собственный score, направленный для отношений. Green только при полном наборе и единственном полностью детерминированно подтверждённом кандидате. Score не вероятность.','Optional GLiNER: open-span extraction with confidence >= 0.7; GLiClass: existing bidirectional comparator, equivalent=1, conflict=0, uncertain=0.5; no inferred relation fact; missing/multiple spans=0.5. These are optional ablations. [Model identities](../../model-identities.json).','Runtime LLM ranking is disabled in this benchmark. Optional LLM only compiles metadata into a saved plan; all retrieval and ranking use local algorithms.','## Результаты']
     ms=[(a,metrics(r)) for a,r in results.items()];keys=['queries','positive_queries','retrieved','hits1','hits5','hits1_given_retrieval','mrr','green','green_wrong','red','red_with_proposal','dangerous_top1','dangerous_green','right_total','index_build_ms','retrieval_ms','ranking_ms','llm_calls','llm_applied','llm_failed'];lines.append(table(['Метод',*keys],[(a,*[m[k] for k in keys]) for a,m in ms]))
     if 'fuzzy' in results:
         base=metrics(results['fuzzy']);lines+=['## Добавочная ценность относительно deterministic + fuzzy',table(['Метод','Δ retrieved','Δ Hits@1','Δ dangerous top1','Δ retrieval ms','Δ ranking ms'],[(a,m['retrieved']-base['retrieved'],m['hits1']-base['hits1'],m['dangerous_top1']-base['dangerous_top1'],round(m['retrieval_ms']-base['retrieval_ms'],3),round(m['ranking_ms']-base['ranking_ms'],3)) for a,m in ms])]
@@ -100,14 +97,13 @@ def compile_modes():
     raise ValueError('ASSISTED_COMPILE_MODE must be control or both (control is mandatory)')
 
 def with_llm_approaches(approaches):
-    if os.getenv('ASSISTED_LLM_RANK')!='1':
-        if any(a.endswith('-llm') for a in approaches): raise ValueError('explicit synthetic-data LLM opt-in required')
-        return approaches
-    return list(dict.fromkeys(approaches+[a+'-llm' for a in ('fuzzy','frida-reranker') if a in approaches]))
+    if os.getenv('ASSISTED_LLM_RANK')=='1' or any(a.endswith('-llm') for a in approaches):
+        raise ValueError('Runtime LLM ranking disabled; use ASSISTED_COMPILE_MODE=both for one compilation per task')
+    return approaches
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('out',type=Path);ap.add_argument('--cli',type=Path,required=True);a=ap.parse_args();out=a.out;out.mkdir(parents=True,exist_ok=True);cli=a.cli.resolve();modes=compile_modes()
-    approaches=with_llm_approaches(os.getenv('ASSISTED_APPROACHES','deterministic,fuzzy,jw-with-constraints,frida,frida-case,frida-reranker').split(','));scale_approaches=os.getenv('ASSISTED_SCALE_APPROACHES','deterministic,fuzzy,jw-with-constraints,frida').split(',');all_metrics=[];statuses=[];links=[]
+    approaches=with_llm_approaches(os.getenv('ASSISTED_APPROACHES','deterministic,fuzzy,jw-with-constraints,frida,fuzzy-case,frida-case,frida-reranker').split(','));scale_approaches=os.getenv('ASSISTED_SCALE_APPROACHES','deterministic,fuzzy,jw-with-constraints,frida').split(',');all_metrics=[];statuses=[];links=[]
     modelinfo={}
     for name,var in [('frida','FRIDA_DIR'),('case','QWEN_EMBED_DIR'),('reranker','QWEN_RERANKER_DIR'),('gliner','GLINER_DIR'),('gliclass','GLICLASS_DIR')]:
         path=Path(os.getenv(var) or '/nonexistent')
@@ -115,9 +111,6 @@ def main():
             ident,size,files=weight_identity(path);modelinfo[name]={'sha256':ident,'bytes':size,'files':files,'path':str(path.resolve())}
         else:modelinfo[name]={'status':'NOT_CONFIGURED'}
     dump(out/'model-identities.json',modelinfo)
-    if os.getenv('ASSISTED_LLM_RANK')=='1':
-        from host_llm_rank import PROMPT as ranking_prompt
-        (out/'llm-ranking-prompt.txt').write_text(ranking_prompt,encoding='utf-8')
     for g in groups():
         for mode in modes:
             d=out/g['id']/mode;d.mkdir(parents=True,exist_ok=True);results={};errors={};dump(d/'fixture.json',g);(d/'compiler-prompt.txt').write_text(PROMPT,encoding='utf-8')

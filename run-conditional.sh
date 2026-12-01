@@ -34,6 +34,7 @@ step feature-tests cargo test --workspace --features "$features" || exit 1
 step build cargo build --release -p matching-test-cli --features "$features" || exit 1
 [[ ! -f Cargo.lock ]] || cp Cargo.lock "$out/Cargo.lock"
 args=(); [[ ${RUN_REFERENCE:-0} != 1 ]] || args+=(--reference)
+if [[ ${RUN_CASE_STUDY:-0} == 1 ]]; then step case-study python3 -u tools/case_study.py "$out/case-study" --cli "$root/target/release/matching-test-cli" || true; fi
 step assisted python3 -u tools/assisted_bench.py "$out/assisted" --cli "$root/target/release/matching-test-cli" || true
 step matrix python3 -u tools/conditional_bench.py "$out/conditional" --cli "$root/target/release/matching-test-cli" "${args[@]}" || true
 step composite python3 -u tools/composite_bench.py "$out/composite" --cli "$root/target/release/matching-test-cli" || true

@@ -19,6 +19,8 @@ pub enum MatchRule {
     /// Full identifier identity. Only calendar syntax and case/whitespace are normalized.
     /// A short year after a month is interpreted using the explicit century (if supplied).
     Structural { left: String, right: String, short_year_century: Option<u16> },
+    /// Exact comparison of one unambiguous unit-qualified quantity of the selected dimension.
+    Quantity { left: String, right: String, dimension: crate::QuantityDimension },
     Semantic { left: Vec<String>, right: Vec<String>, condition: String },
     /// The host supplies stable LEFT/RIGHT identities and any known facts; otherwise rank only.
     Relation { left: Vec<String>, right: Vec<String>, condition: String, exclusive: bool },
@@ -26,7 +28,7 @@ pub enum MatchRule {
 impl MatchRule {
     fn fields(&self, left_side: bool) -> Vec<&str> {
         match self {
-            Self::Exact {left,right}|Self::Canonical {left,right,..}|Self::Structural {left,right,..} => vec![if left_side {left.as_str()} else {right.as_str()}],
+            Self::Exact {left,right}|Self::Canonical {left,right,..}|Self::Structural {left,right,..}|Self::Quantity {left,right,..} => vec![if left_side {left.as_str()} else {right.as_str()}],
             Self::Semantic {left,right,..}|Self::Relation {left,right,..} => (if left_side {left} else {right}).iter().map(String::as_str).collect(),
         }
     }
@@ -173,6 +175,10 @@ pub struct RuleEvidenceDetail {
     pub left_canonical_id: Option<String>,
     pub right_canonical_id: Option<String>,
     pub explanation: String,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub left_quantity: Option<crate::NormalizedQuantity>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub right_quantity: Option<crate::NormalizedQuantity>,
 }
 #[derive(Clone,Debug,Serialize,Deserialize)]
 pub struct RetrievedCandidate {pub right_id:String,pub lexical:f64,pub dense:Option<f64>,pub retrieval_score:f64}
@@ -197,9 +203,12 @@ pub struct RankingResult {
     pub hard_excluded_count:usize, pub score_semantics:String,
     pub enhancement:LlmEnhancementStatus,
 }
+#[derive(Clone,Copy,Debug,Default,PartialEq,Eq,Serialize,Deserialize)]
+#[serde(rename_all="snake_case")]
+pub enum RankAggregation { #[default] Mean, Minimum }
 #[derive(Clone,Copy,Debug,PartialEq,Serialize,Deserialize)]
-pub struct SearchOptions {pub top_k:usize,pub yellow_min:f64,pub min_gap:f64,pub use_lexical:bool,#[serde(default)] pub jaro_winkler:bool}
-impl Default for SearchOptions {fn default()->Self{Self{top_k:30,yellow_min:0.65,min_gap:0.05,use_lexical:true,jaro_winkler:false}}}
+pub struct SearchOptions {pub top_k:usize,pub yellow_min:f64,pub min_gap:f64,pub use_lexical:bool,#[serde(default)] pub jaro_winkler:bool,#[serde(default)] pub aggregation:RankAggregation}
+impl Default for SearchOptions {fn default()->Self{Self{top_k:30,yellow_min:0.65,min_gap:0.05,use_lexical:true,jaro_winkler:false,aggregation:RankAggregation::Mean}}}
 impl SearchOptions {fn validate(&self)->Result<()>{ensure!((1..=1000).contains(&self.top_k)&& (0.0..=1.0).contains(&self.yellow_min)&&(0.0..=1.0).contains(&self.min_gap),"invalid search options");Ok(())}}
 /// Unicode-character Jaro-Winkler for a controlled lexical ablation. This is
 /// not a binding to DuckDB and is not claimed to be bitwise identical to DWHQ SQL.
@@ -242,6 +251,7 @@ impl PreparedMatcher {
             MatchRule::Exact{left:l,right:r}=>(equal(exact(left,l)?,exact(right,r)?),"typed_exact"),
             MatchRule::Canonical{left:l,right:r,left_namespace,right_namespace}=>{let a=self.refs.lookup(left_namespace,text(left,l),as_of);let b=self.refs.lookup(right_namespace,text(right,r),as_of);let d=match (&a,&b){(Lookup::Known(a),Lookup::Known(b)) if a==b=>Decision::Match,(Lookup::Known(_),Lookup::Known(_))=>Decision::Reject,_=>Decision::Review};(d,if a==Lookup::Ambiguous||b==Lookup::Ambiguous{"ambiguous_catalog"}else{"catalog"})},
             MatchRule::Structural{left:l,right:r,short_year_century}=>(structural_compare(text(left,l),text(right,r),*short_year_century),"structural_identity"),
+            MatchRule::Quantity{left:l,right:r,dimension}=>{let a=text(left,l).and_then(|s|crate::extract_quantity(&s,*dimension));let b=text(right,r).and_then(|s|crate::extract_quantity(&s,*dimension));(crate::quantity_decision(a.as_ref(),b.as_ref()),"quantity")},
             MatchRule::Semantic{..}=>(Decision::Review,"semantic_unverified"),
             MatchRule::Relation{exclusive,..}=>(self.refs.relation(i,&left.id,&right.id,*exclusive,as_of),"host_relation_fact"),
         };out.push(RuleEvidence{rule:i,decision,source:source.into(),score:None,detail:None});}Ok(out)
@@ -283,7 +293,13 @@ impl PreparedMatcher {
                          id(self.refs.lookup(right_namespace,text(r,rr),date.as_deref())))
                     },_ => (None,None),
                 };
+                let (left_quantity,right_quantity)=match rule {
+                    MatchRule::Quantity{left:l,right:rr,dimension}=> (text(&shortlist.left,l).and_then(|s|crate::extract_quantity(&s,*dimension)),text(r,rr).and_then(|s|crate::extract_quantity(&s,*dimension))),
+                    _=>(None,None),
+                };
                 let explanation=match (e.source.as_str(),e.decision) {
+                    ("quantity",Decision::Match)=>"Unambiguous quantities agree after exact unit conversion.",
+                    ("quantity",Decision::Review)=>"Missing or ambiguous quantity in the requested dimension; no hard conflict asserted.",
                     ("typed_exact",Decision::Match)=>"Typed values are equal.",
                     ("structural_identity",Decision::Match)=>"Literal tokens and normalized calendar parts agree.",
                     ("catalog",Decision::Match)=>"Both aliases resolve to the same canonical identity at the requested date.",
@@ -299,10 +315,11 @@ impl PreparedMatcher {
                 };
                 e.detail=Some(RuleEvidenceDetail{rule_definition:rule.clone(),
                     left_values:values(&shortlist.left,rule.fields(true)),right_values:values(r,rule.fields(false)),
-                    as_of:date.clone(),left_canonical_id,right_canonical_id,explanation:explanation.into()});
+                    as_of:date.clone(),left_canonical_id,right_canonical_id,explanation:explanation.into(),left_quantity,right_quantity});
             }
             let deterministic_match=evidence.iter().all(|e|e.decision==Decision::Match);let compatible=!evidence.iter().any(|e|e.decision==Decision::Reject);
-            candidates.push(RankedCandidate{right_id:r.id.clone(),score:sum/n.max(1) as f64,evidence,compatible,deterministic_match,rank:0,retrieval:shortlist.result.shortlist[retrieval_rank].clone(),local_score:sum/n.max(1) as f64,llm_evidence:None});}
+            let score=match options.aggregation {RankAggregation::Mean=>sum/n.max(1) as f64,RankAggregation::Minimum=>evidence.iter().map(|e|match e.decision{Decision::Match=>1.,Decision::Reject=>0.,Decision::Review=>e.score.unwrap_or(0.)}).fold(1.0_f64,f64::min)};
+            candidates.push(RankedCandidate{right_id:r.id.clone(),score,evidence,compatible,deterministic_match,rank:0,retrieval:shortlist.result.shortlist[retrieval_rank].clone(),local_score:score,llm_evidence:None});}
         candidates.sort_by(|a,b|b.deterministic_match.cmp(&a.deterministic_match).then(b.score.total_cmp(&a.score)).then(a.right_id.cmp(&b.right_id)));
         for (index,candidate) in candidates.iter_mut().enumerate(){candidate.rank=index+1;}
         let complete=shortlist.result.compatible==shortlist.indices.len();let (corridor,reason)=match candidates.first(){None=>(ReviewCorridor::NoCandidates,"no compatible candidates"),Some(a) if complete&&a.deterministic_match&&candidates.len()==1=>(ReviewCorridor::Green,"unique fully supported candidate"),Some(a) if a.score>=options.yellow_min&&candidates.get(1).map_or(true,|b|a.score-b.score>=options.min_gap)=>(ReviewCorridor::Yellow,"ranked proposal, not proven unique identity"),Some(_)=>(ReviewCorridor::Red,"weak or competing evidence; review alternatives")};

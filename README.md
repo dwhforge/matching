@@ -124,4 +124,8 @@ New host-facing `CompileRequest` / `AssistedPlan` / `PreparedMatcher` API separa
 
 ## 0.10.0-alpha.2 — host integration contract
 
-See [Host integration contract](docs/HOST-INTEGRATION-0.10.md). `bash run-offline.sh` runs the deterministic public API and candidate benchmark without model weights or large LLM settings. `THREADS=4 ./run.sh` adds local model ablations; large LLM ranking is opt-in with `ASSISTED_LLM_RANK=1` and compiler testing with `ASSISTED_COMPILE_MODE=both`. A configured endpoint alone never enables an external data send. DWHQ remains unchanged. The library is not yet qualified.
+See [Host integration contract](docs/HOST-INTEGRATION-0.10.md). `bash run-offline.sh` runs the deterministic public API and candidate benchmark without model weights or large LLM settings. `THREADS=4 ./run.sh` adds local model ablations; large LLM use is compile-time only via `ASSISTED_COMPILE_MODE=both` (runtime LLM ranking is disabled in the benchmark). A configured endpoint alone never enables an external data send. DWHQ remains unchanged. The library is not yet qualified.
+
+### Controlled CASE study
+
+See [CASE ablations](docs/CASE-STUDY.md). Run `THREADS=4 ./run-case-study.sh` with existing Qwen weights; use `CASE_OFFLINE=1` for the deterministic control or `ASSISTED_COMPILE_MODE=both` for optional one-shot compilation.

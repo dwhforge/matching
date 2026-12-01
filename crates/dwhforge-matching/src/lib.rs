@@ -44,3 +44,6 @@ pub use composite::*;
 
 mod assisted;
 pub use assisted::*;
+
+mod quantity;
+pub use quantity::*;
