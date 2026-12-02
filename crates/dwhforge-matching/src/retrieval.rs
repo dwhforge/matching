@@ -2,7 +2,7 @@
 use crate::{engine::{grams, gram_score}, Decision, Embedder, Evaluation, MappingState, Record, SemanticProvider};
 use anyhow::{ensure, Result};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Candidate {
@@ -13,6 +13,7 @@ pub struct Candidate {
 }
 pub struct CandidateIndex {
     records: Vec<Record>,
+    by_id: HashMap<String, usize>,
     grams: Vec<BTreeSet<String>>,
     encoder_id: Option<String>,
     embeddings: Vec<Vec<f32>>,
@@ -41,7 +42,52 @@ fn merge(pool: &mut BTreeMap<usize,Ranked>, scores: &[f64], source: &str, k: usi
         entry.sources.push(source.into());
     }
 }
+/// Incremental acquisition of RIGHT. The caller controls source paging and
+/// memory budget, but fuzzy/model indexing is built only once in `finish`.
+/// This builder deliberately contains no DWHQuery, DuckDB or transport types.
+pub struct CandidateIndexBuilder {
+    records: Vec<Record>,
+    ids: HashSet<String>,
+    bytes: usize,
+    max_bytes: usize,
+}
+impl CandidateIndexBuilder {
+    pub fn new(max_bytes: usize) -> Result<Self> {
+        ensure!(max_bytes > 0, "RIGHT memory budget must be positive");
+        Ok(Self { records: Vec::new(), ids: HashSet::new(), bytes: 0, max_bytes })
+    }
+    pub fn push_batch(&mut self, batch: impl IntoIterator<Item=Record>) -> Result<()> {
+        for r in batch {
+            ensure!(!r.id.is_empty() && !self.ids.contains(&r.id), "duplicate or empty RIGHT identity");
+            // Conservative estimate: include value payload and indexing overhead;
+            // no silent truncation of the acquired universe.
+            let approx = r.id.len().saturating_add(256).saturating_add(
+                r.fields.iter().map(|(k,v)| k.len().saturating_add(
+                    v.text().map_or(0, |s| s.len())).saturating_add(96)).sum::<usize>());
+            self.bytes = self.bytes.checked_add(approx).ok_or_else(|| anyhow::anyhow!("RIGHT memory size overflow"))?;
+            ensure!(self.bytes <= self.max_bytes, "RIGHT memory budget exceeded: acquired {}/{} bytes", self.bytes, self.max_bytes);
+            self.ids.insert(r.id.clone());
+            self.records.push(r);
+        }
+        Ok(())
+    }
+    pub fn len(&self) -> usize { self.records.len() }
+    pub fn is_empty(&self) -> bool { self.records.is_empty() }
+    pub fn estimated_bytes(&self) -> usize { self.bytes }
+    pub fn finish(self, encoder: Option<(&str, &mut dyn Embedder)>) -> Result<CandidateIndex> {
+        CandidateIndex::build(self.records, encoder)
+    }
+}
 impl CandidateIndex {
+    /// Exact identity lookup is NOT subject to approximate Top-K retrieval.
+    /// Used by host adapters to verify manually selected candidates against
+    /// the same frozen RIGHT snapshot and library-owned decision policy.
+    pub fn record(&self, id: &str) -> Option<&Record> {
+        self.by_id.get(id).map(|index| &self.records[*index])
+    }
+    pub fn len(&self) -> usize { self.records.len() }
+    pub fn is_empty(&self) -> bool { self.records.is_empty() }
+    pub fn records(&self) -> &[Record] { &self.records }
     /// Encodes RIGHT once in bounded batches. Frozen embeddings can be reused after retraining.
     pub fn build(records: Vec<Record>, encoder: Option<(&str, &mut dyn Embedder)>) -> Result<Self> {
         let ids: BTreeSet<_> = records.iter().map(|r| &r.id).collect();
@@ -61,7 +107,8 @@ impl CandidateIndex {
             }
             Some(id.to_owned())
         } else { None };
-        Ok(Self { records, grams, encoder_id, embeddings })
+        let by_id = records.iter().enumerate().map(|(i, r)| (r.id.clone(), i)).collect();
+        Ok(Self { records, by_id, grams, encoder_id, embeddings })
     }
     /// k is the retrieval budget per source. Model extraction runs only on retrieved candidates.
     /// Confirmed pairs in the right catalog always remain available, even outside top-k.
@@ -116,5 +163,33 @@ impl CandidateIndex {
         }};
         out.sort_by(|a,b| priority(&a.result).cmp(&priority(&b.result)).then(suggestion(&a.result).cmp(&suggestion(&b.result))).then(b.score.total_cmp(&a.score)).then(a.result.right.id.cmp(&b.result.right.id)));
         Ok(out)
+    }
+}
+
+#[cfg(test)]
+mod incremental_index_tests {
+    use super::*;
+    use crate::FieldValue;
+    fn row(id:&str) -> Record {
+        Record { id:id.to_owned(), fields: [("name".to_owned(), FieldValue::Text(id.to_owned()))].into_iter().collect() }
+    }
+    #[test]
+    fn builder_keeps_all_right_rows_and_exact_identity() {
+        let mut builder=CandidateIndexBuilder::new(10_000_000).unwrap();
+        builder.push_batch([row("left"),row("right")]).unwrap();
+        builder.push_batch([row("late")]).unwrap();
+        assert_eq!(builder.len(),3);
+        let index=builder.finish(None).unwrap();
+        assert_eq!(index.len(),3);
+        assert_eq!(index.record("late").unwrap().id,"late");
+        assert!(index.record("missing").is_none());
+    }
+    #[test]
+    fn builder_rejects_duplicate_and_memory_overflow() {
+        let mut b=CandidateIndexBuilder::new(10000).unwrap();
+        b.push_batch([row("a")]).unwrap();
+        assert!(b.push_batch([row("a")]).is_err());
+        let mut small=CandidateIndexBuilder::new(1).unwrap();
+        assert!(small.push_batch([row("a")]).is_err());
     }
 }
