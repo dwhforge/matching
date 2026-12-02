@@ -126,30 +126,79 @@ GLEIF = 'https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden
 CBR = 'https://www.cbr.ru/banking_sector/credit/FullCoList/'
 
 
-def gleif(args):
-    """Read one archived Level 1 Golden Copy CSV, never infer LEI from names."""
+def gleif_records(path, countries):
+    """Read only required CSV columns and report progress during the global scan."""
+    countries = set(countries)
     def parse(f):
-        reader=csv.DictReader(f)
-        name='Entity.LegalName'; country='Entity.LegalAddress.Country'
-        authority='Entity.RegistrationAuthority.RegistrationAuthorityID'
-        entity_id='Entity.RegistrationAuthority.RegistrationAuthorityEntityID'
-        required={'LEI',name,country,authority,entity_id}
-        if not required <= set(reader.fieldnames or []):
-            raise ValueError(f'unexpected Golden Copy headers: missing {required-set(reader.fieldnames or [])}')
-        for row in reader:
-            if row[country] not in args.country or not row[name] or not row['LEI']:continue
-            ogrn=row[entity_id].strip() if row[authority]=='RA000499' and row[country]=='RU' else ''
-            if not re.fullmatch(r'\d{13}',ogrn):ogrn=''
-            yield dict(id='lei:'+row['LEI'],fields={'label':row[name]},oracle_id=ogrn,source=GLEIF)
-    def records():
-        if zipfile.is_zipfile(args.input):
-            with zipfile.ZipFile(args.input) as z:
-                candidates=[i for i in z.infolist() if i.filename.lower().endswith('.csv') and not i.is_dir()]
-                if len(candidates)!=1:raise ValueError('expected exactly one Level 1 CSV in ZIP')
-                with z.open(candidates[0]) as f, io.TextIOWrapper(f,encoding='utf-8-sig',newline='') as txt:yield from parse(txt)
-        else:
-            with args.input.open(encoding='utf-8-sig',newline='') as f:yield from parse(f)
-    write_records(args.out,records(),dict(source=GLEIF,countries=args.country,oracle_namespace='RU:EGRUL:OGRN' if args.country==['RU'] else None,input_sha256=digest(args.input),acquisition='local Level 1 Golden Copy archive; legal address country filter, all entity statuses'))
+        reader = csv.reader(f)
+        header = next(reader, [])
+        required = ('LEI', 'Entity.LegalName', 'Entity.LegalAddress.Country',
+                    'Entity.RegistrationAuthority.RegistrationAuthorityID',
+                    'Entity.RegistrationAuthority.RegistrationAuthorityEntityID')
+        missing = set(required) - set(header)
+        if missing:
+            raise ValueError(f'unexpected Golden Copy headers: missing {missing}')
+        lei, name, country, authority, entity_id = (header.index(k) for k in required)
+        last = max(lei, name, country, authority, entity_id)
+        counts = dict.fromkeys(sorted(countries), 0)
+        total = 0
+        for total, row in enumerate(reader, 1):
+            if len(row) <= last:
+                raise ValueError(f'malformed Golden Copy CSV row {total + 1}')
+            c = row[country]
+            if c in countries and row[name] and row[lei]:
+                ogrn = row[entity_id].strip() if c == 'RU' and row[authority] == 'RA000499' else ''
+                if not re.fullmatch(r'\d{13}', ogrn): ogrn = ''
+                counts[c] += 1
+                yield c, dict(id='lei:'+row[lei], fields={'label':row[name]}, oracle_id=ogrn, source=GLEIF)
+            if total % 100000 == 0:
+                print(f'GLEIF: scanned {total:,}; selected {counts}', file=sys.stderr, flush=True)
+        print(f'GLEIF: scan complete, {total:,} rows; selected {counts}', file=sys.stderr, flush=True)
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as z:
+            candidates = [i for i in z.infolist() if i.filename.lower().endswith('.csv') and not i.is_dir()]
+            if len(candidates) != 1: raise ValueError('expected exactly one Level 1 CSV in ZIP')
+            print(f'GLEIF: reading {candidates[0].filename} ({candidates[0].file_size:,} uncompressed bytes)', file=sys.stderr, flush=True)
+            with z.open(candidates[0]) as f, io.TextIOWrapper(f, encoding='utf-8-sig', newline='') as txt:
+                yield from parse(txt)
+    else:
+        with path.open(encoding='utf-8-sig', newline='') as f:
+            yield from parse(f)
+
+
+def gleif_metadata(countries, sha):
+    return dict(source=GLEIF, countries=countries, oracle_namespace='RU:EGRUL:OGRN' if countries == ['RU'] else None,
+                input_sha256=sha, acquisition='local Level 1 Golden Copy archive; legal address country filter, all entity statuses')
+
+
+def gleif(args):
+    sha = digest(args.input)
+    write_records(args.out, (row for _, row in gleif_records(args.input, args.country)), gleif_metadata(args.country, sha))
+
+
+def gleif_split(args):
+    """Create separate country snapshots from a single scan of an immutable archive."""
+    destinations = {}
+    for spec in args.output:
+        country, sep, path = spec.partition('=')
+        if not sep or not re.fullmatch(r'[A-Z]{2}', country) or not path or country in destinations:
+            raise ValueError('use one --output COUNTRY=PATH per country')
+        destinations[country] = Path(path)
+    paths = [p.resolve() for p in destinations.values()]
+    all_paths = paths + [p.with_suffix('.meta.json') for p in paths]
+    if len(set(all_paths)) != len(all_paths): raise ValueError('duplicate output paths')
+    for p in all_paths:
+        if p.exists(): raise ValueError(f'refusing to overwrite {p}')
+    print('GLEIF: calculating archive SHA-256', file=sys.stderr, flush=True)
+    sha = digest(args.input)
+    groups = {c: [] for c in destinations}
+    for c, row in gleif_records(args.input, groups):
+        groups[c].append(row)
+    if any(not rows for rows in groups.values()):
+        raise ValueError(f'empty country datasets: {[c for c, rows in groups.items() if not rows]}')
+    for c, out in destinations.items():
+        write_records(out, groups.pop(c), gleif_metadata([c], sha))
+        print(f'GLEIF: saved {out}', file=sys.stderr, flush=True)
 
 
 class TableParser(HTMLParser):
@@ -325,6 +374,7 @@ def main():
     a=subs.add_parser('import-csv');a.add_argument('input',type=Path);a.add_argument('out',type=Path);a.add_argument('--source',required=True);a.add_argument('--source-url',required=True);a.add_argument('--field',action='append',required=True);a.add_argument('--key-column',action='append',default=[]);a.add_argument('--oracle-column');a.add_argument('--oracle-namespace');a.add_argument('--encoding',default='utf-8-sig');a.add_argument('--delimiter',default=',')
     a=subs.add_parser('eqr');a.add_argument('quarter');a.add_argument('out',type=Path);a.add_argument('--table',choices=['contracts','transactions'],default='contracts');a.add_argument('--local',type=Path);a.add_argument('--column')
     a=subs.add_parser('gleif');a.add_argument('input',type=Path);a.add_argument('out',type=Path);a.add_argument('--country',action='append',required=True)
+    a=subs.add_parser('gleif-split');a.add_argument('input',type=Path);a.add_argument('--output',action='append',required=True)
     a=subs.add_parser('cbr');a.add_argument('out',type=Path);a.add_argument('--input',type=Path);a.add_argument('--encoding',default='utf-8-sig')
     a=subs.add_parser('run');a.add_argument('case',choices=CASES);a.add_argument('left',type=Path);a.add_argument('right',type=Path);a.add_argument('out',type=Path);a.add_argument('--labels',type=Path);a.add_argument('--oracle',action='store_true');a.add_argument('--cli',type=Path,default=ROOT/'target/release/matching-test-cli');a.add_argument('--limit',type=int,default=200);a.add_argument('--seed',default='real-v1');a.add_argument('--mode',action='append',choices=['control','llm']);a.add_argument('--method',action='append',choices=['deterministic','fuzzy','jw-with-constraints','frida','frida-case','fuzzy-case','fuzzy-case-min','fuzzy-case-condition','fuzzy-qwen-plain','fuzzy-qwen-instruct','fuzzy-reranker','frida-reranker']);a.add_argument('--timeout',type=int,default=3600)
     args=p.parse_args()
@@ -335,6 +385,7 @@ def main():
         import_csv(args);return 0
     if args.cmd=='eqr':eqr(args);return 0
     if args.cmd=='gleif':gleif(args);return 0
+    if args.cmd=='gleif-split':gleif_split(args);return 0
     if args.cmd=='cbr':cbr(args);return 0
     if args.limit<=0 or args.timeout<=0:p.error('limit and timeout must be positive')
     args.mode=list(dict.fromkeys(args.mode or ['control']));args.method=list(dict.fromkeys(args.method or ['deterministic','fuzzy','jw-with-constraints']))

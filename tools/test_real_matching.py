@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from argparse import Namespace
-from real_matching import import_csv, load_records, oracle_labels, validate_labels, scoring, SOURCES, cbr, gleif
+from real_matching import import_csv, load_records, oracle_labels, validate_labels, scoring, SOURCES, cbr, gleif, gleif_split
 
 class RealMatchingTests(unittest.TestCase):
     def test_committed_seeds(self):
@@ -33,6 +33,27 @@ class RealMatchingTests(unittest.TestCase):
             l,lm=load_records(d/'l.jsonl');r,rm=load_records(d/'r.jsonl')
             self.assertEqual(lm['oracle_namespace'],rm['oracle_namespace']);self.assertEqual(len(r),2)
             self.assertEqual(next(iter(oracle_labels(l,r).values()))['expected_ids'],['lei:LEI1'])
+    def test_gleif_split_zip(self):
+        import zipfile
+        from unittest.mock import patch
+        import real_matching
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp); raw = d/'gleif.zip'
+            with zipfile.ZipFile(raw, 'w') as z:
+                z.writestr('golden.csv', 'LEI,Entity.LegalName,Entity.LegalAddress.Country,Entity.RegistrationAuthority.RegistrationAuthorityID,Entity.RegistrationAuthority.RegistrationAuthorityEntityID\nL1,Банк,RU,RA000499,1027700132195\nL2,US Bank,US,RA000499,1027700132195\nL3,Other,DE,,\n')
+            args = Namespace(input=raw, output=[f'RU={d/"ru.jsonl"}', f'US={d/"us.jsonl"}'])
+            with patch.object(real_matching, 'gleif_records', wraps=real_matching.gleif_records) as scan:
+                gleif_split(args)
+                self.assertEqual(scan.call_count, 1)
+            ru, rm = load_records(d/'ru.jsonl'); us, um = load_records(d/'us.jsonl')
+            self.assertEqual([r['id'] for r in ru], ['lei:L1'])
+            self.assertEqual([r['id'] for r in us], ['lei:L2'])
+            self.assertEqual(ru[0]['oracle_id'], '1027700132195')
+            self.assertEqual(us[0]['oracle_id'], '')
+            self.assertEqual(rm['oracle_namespace'], 'RU:EGRUL:OGRN')
+            self.assertIsNone(um['oracle_namespace'])
+            self.assertEqual(rm['input_sha256'], um['input_sha256'])
+            with self.assertRaises(ValueError): gleif_split(args)
     def test_unknown_is_not_negative(self):
         def row(i,top):return dict(left={'id':i},ranking={'corridor':'green','candidates':[{'right_id':top}]},retrieval={'shortlist':[{'right_id':top}]},retrieval_ns=0,ranking_ns=0)
         result=dict(predictions=[row('unknown','x'),row('positive','x'),row('negative','x'),row('partial','x')],index_build_ns=0,model_load_ns=0)

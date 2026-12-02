@@ -27,3 +27,5 @@ rustc-ice-*.txt
 /results/**
 *.patch
 /**/__pycache__/**
+/raw/**
+/.venv/**
