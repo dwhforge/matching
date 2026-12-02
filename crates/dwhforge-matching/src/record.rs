@@ -110,7 +110,8 @@ impl MatchingContext {
         for binding in &self.bindings {
             ensure!(dimensions.insert(&binding.dimension) && self.semantic.dimensions.iter().any(|d| d.id == binding.dimension), "invalid binding dimension");
             if self.semantic.dimensions.iter().any(|d| d.id == binding.dimension && d.kind == DimensionKind::Exact) {
-                ensure!(binding.left.len() == 1 && binding.right.len() == 1, "exact dimension requires one field per side");
+                ensure!(!binding.left.is_empty() && binding.left.len() == binding.right.len(),
+                    "exact dimension requires aligned LEFT/RIGHT tuples with equal nonzero arity");
             }
             for (names,schema) in [(&binding.left,&self.left),(&binding.right,&self.right)] {
                 let unique: BTreeSet<_> = names.iter().collect();
@@ -151,10 +152,37 @@ impl MatchingContext {
     pub(crate) fn profile_with(&self, record: &Record, left: bool, aliases: &[Alias], extras: &BTreeMap<String, Vec<Alias>>) -> Result<Profile> {
         self.validate_record(record,left)?;
         let mut out = Profile::default();
+        // Multi-column exact bindings are ONE ordered typed tuple, not a set of
+        // independent field values. A missing/NULL tuple member is unresolved;
+        // do not manufacture an identity from its non-NULL prefix.
+        for binding in &self.bindings {
+            if !self.semantic.dimensions.iter().any(|d| d.id == binding.dimension && d.kind == DimensionKind::Exact) { continue; }
+            let fields = binding.fields(left);
+            if fields.len() < 2 { continue; } // keep scalar exact semantics unchanged
+            let mut parts = Vec::with_capacity(fields.len());
+            let mut complete = true;
+            for name in fields {
+                match record.fields.get(name).map(FieldValue::exact_key).transpose()? {
+                    Some(Some(key)) => parts.push(key),
+                    _ => { complete = false; break; }
+                }
+            }
+            if !complete { continue; }
+            // JSON array preserves arity, order and field boundaries; exact_key
+            // preserves type tags, decimal canonicalization and text ID zeroes.
+            let key = serde_json::to_string(&parts)?;
+            out.values.entry(binding.dimension.clone()).or_default().insert(key.clone());
+            out.spans.push(Span { dimension: binding.dimension.clone(), concept: key.clone(),
+                text: key, start_token: 0, end_token: 0,
+                source: format!("{}:composite_exact", fields.join("+")) });
+        }
         for (field,value) in &record.fields {
             let ctx = self.field_schema(field,left);
             if ctx.dimensions.is_empty() { continue; }
             if let Some(d) = ctx.dimensions.iter().find(|d| d.kind == DimensionKind::Exact) {
+                if self.bindings.iter().any(|b| b.dimension == d.id && b.fields(left).len() > 1) {
+                    continue; // already projected as one atomic ordered tuple
+                }
                 if let Some(key) = value.exact_key()? {
                     out.values.entry(d.id.clone()).or_default().insert(key.clone());
                     out.spans.push(Span { dimension: d.id.clone(), concept: key, text: value.text().unwrap_or_default(), start_token: 0, end_token: 0, source: format!("{field}:exact") });
@@ -175,5 +203,55 @@ impl MatchingContext {
             if ctx.dimensions.iter().any(|d| d.policy != Policy::Ignore) { out.unknown.extend(p.unknown.into_iter().map(|x| format!("{field}:{x}"))); }
         }
         Ok(out)
+    }
+}
+
+#[cfg(test)]
+mod composite_exact_tests {
+    use super::*;
+    use crate::{Decision, MappingState};
+
+    fn context() -> MatchingContext {
+        serde_json::from_value(serde_json::json!({
+            "description": "Composite business identity",
+            "semantic": {"id": "business_key", "dimensions": [
+                {"id": "key", "kind": "exact", "policy": "equal", "required": true}
+            ]},
+            "left": [{"name": "division"}, {"name": "region"}],
+            "right": [{"name": "unit"}, {"name": "area"}],
+            "bindings": [{"dimension": "key", "left": ["division", "region"],
+                          "right": ["unit", "area"]}]
+        })).unwrap()
+    }
+    fn row(id: &str, first: FieldValue, second: FieldValue, left: bool) -> Record {
+        let names = if left { ["division", "region"] } else { ["unit", "area"] };
+        Record { id: id.into(), fields: [(names[0].into(), first), (names[1].into(), second)]
+            .into_iter().collect() }
+    }
+    #[test]
+    fn ordered_tuple_is_atomic_and_type_preserving() {
+        let ctx = context();
+        ctx.validate().unwrap();
+        let state = MappingState::new(ctx).unwrap();
+        let left = row("L", FieldValue::Text("A".into()), FieldValue::Text("B".into()), true);
+        let equal = row("R", FieldValue::Text("A".into()), FieldValue::Text("B".into()), false);
+        let swapped = row("S", FieldValue::Text("B".into()), FieldValue::Text("A".into()), false);
+        assert_eq!(state.evaluate(&left, &equal, None).unwrap().decision, Decision::Match);
+        assert_eq!(state.evaluate(&left, &swapped, None).unwrap().decision, Decision::Reject);
+        let numeric = row("N", FieldValue::Text("A".into()), FieldValue::Integer(0), false);
+        let text_zero = row("T", FieldValue::Text("A".into()), FieldValue::Text("0".into()), true);
+        assert_eq!(state.evaluate(&text_zero, &numeric, None).unwrap().decision, Decision::Reject);
+        let null = row("U", FieldValue::Text("A".into()), FieldValue::Null, false);
+        assert_eq!(state.evaluate(&left, &null, None).unwrap().decision, Decision::Review);
+    }
+    #[test]
+    fn arity_and_field_boundaries_are_not_silently_coerced() {
+        let mut ctx = context();
+        ctx.bindings[0].right.pop();
+        assert!(ctx.validate().is_err());
+        let state = MappingState::new(context()).unwrap();
+        let left = row("L", FieldValue::Text("ab".into()), FieldValue::Text("c".into()), true);
+        let right = row("R", FieldValue::Text("a".into()), FieldValue::Text("bc".into()), false);
+        assert_eq!(state.evaluate(&left, &right, None).unwrap().decision, Decision::Reject);
     }
 }
